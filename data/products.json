@@ -1,0 +1,363 @@
+{
+  "company": {
+    "name": "Nexus Override Global",
+    "founder": "Sifat Kazi",
+    "email": "contact@nexusoverride.com",
+    "githubRepo": "YOUR_USERNAME/nexus-override-apparel",
+    "web3formsKey": "YOUR_WEB3FORMS_ACCESS_KEY",
+    "overallProgress": 38
+  },
+  "products": [
+    {
+      "id": "noa",
+      "icon": "layers",
+      "division": "Nexus Apparel Technologies",
+      "name": "Nexus Override Apparel (NOA)",
+      "status": "available",
+      "badge_en": "Available Now · v1.1.0",
+      "badge_bn": "এখন উপলব্ধ · v1.1.0",
+      "platforms_en": "Windows (.exe) · Android (.apk)",
+      "platforms_bn": "Windows (.exe) · Android (.apk)",
+      "summary_en": "Our first flagship product—built for garments accessories operations with multi-style jobs, automated PIs, PDF delivery challans, Mushak 6.3, and Illustrator-ready vector plate layouts.",
+      "summary_bn": "আমাদের প্রথম ফ্ল্যাগশিপ প্রোডাক্ট—গার্মেন্টস অ্যাক্সেসরিজের মাল্টি-স্টাইল অর্ডার, অটোমেটিক PI, PDF ডেলিভারি চালান, মূসক ৬.৩ এবং Illustrator-রেডি ভেক্টর প্লেট লেআউটসহ।",
+      "route": "noa"
+    },
+    {
+      "id": "nexus-ai-copilot",
+      "icon": "cpu",
+      "division": "Nexus AI",
+      "name": "Nexus AI Automation Suite",
+      "status": "development",
+      "badge_en": "In R&D",
+      "badge_bn": "রিসার্চ ও ডেভেলপমেন্টে",
+      "platforms_en": "Web · API · Desktop Plugin",
+      "platforms_bn": "ওয়েব · API · ডেক্সটপ প্লাগইন",
+      "summary_en": "Applied AI tools for automated PO/invoice extraction, intelligent print-sheet nesting optimization, and practical workflow copilots.",
+      "summary_bn": "অটোমেটেড PO ও ইনভয়েস পার্সিং, স্মার্ট প্রিন্ট-শিট নেস্টিং অপ্টিমাইজেশন এবং প্র্যাকটিক্যাল ওয়ার্কফ্লো কোপাইলট।"
+    },
+    {
+      "id": "nexus-cloud-saas",
+      "icon": "cloud",
+      "division": "Nexus Cloud",
+      "name": "Nexus Cloud Workspaces",
+      "status": "upcoming",
+      "badge_en": "Upcoming",
+      "badge_bn": "আসছে শীঘ্রই",
+      "platforms_en": "Cloud SaaS · Multi-Device Sync",
+      "platforms_bn": "ক্লাউড SaaS · মাল্টি-ডিভাইস সিঙ্ক",
+      "summary_en": "Multi-company SaaS workspace backbone enabling real-time team synchronization, role permissions, and encrypted cloud backups across all Nexus products.",
+      "summary_bn": "সব Nexus প্রোডাক্টের জন্য রিয়েল-টাইম টিম সিঙ্ক, রোল পারমিশন এবং এনক্রিপ্টেড ক্লাউড ব্যাকআপসহ মাল্টি-কোম্পানি SaaS প্ল্যাটফর্ম।"
+    },
+    {
+      "id": "nexus-labs-tools",
+      "icon": "flask",
+      "division": "Nexus Digital Labs",
+      "name": "Nexus Utility & Creator Tools",
+      "status": "upcoming",
+      "badge_en": "Upcoming",
+      "badge_bn": "আসছে শীঘ্রই",
+      "platforms_en": "Cross-Platform Desktop & Mobile",
+      "platforms_bn": "ক্রস-প্ল্যাটফর্ম ডেক্সটপ ও মোবাইল",
+      "summary_en": "Focused, minimalist productivity utilities, developer tools, and experimental digital software incubated for global users.",
+      "summary_bn": "গ্লোবাল ইউজারদের জন্য দ্রুত, মিনিমালিস্ট প্রোডাক্টিভিটি ইউটিলিটি, ডেভেলপার টুল এবং ইনোভেটিভ ডিজিটাল সফটওয়্যার।"
+    }
+  ],
+  "divisions": [
+    {
+      "id": "apparel-tech",
+      "icon": "layers",
+      "name": "Nexus Apparel Technologies",
+      "status": "active",
+      "badge_en": "Active Flagship",
+      "badge_bn": "সক্রিয় ফ্ল্যাগশিপ",
+      "productName": "Nexus Override Apparel (NOA)",
+      "version": "v1.1.0",
+      "market_en": "Garments & Accessories Industry",
+      "market_bn": "গার্মেন্টস ও অ্যাক্সেসরিজ ইন্ডাস্ট্রি",
+      "summary_en": "Dedicated industrial software division powering garments accessories manufacturing, merchandising, VAT compliance, and vector prepress automation.",
+      "summary_bn": "গার্মেন্টস অ্যাক্সেসরিজ ম্যানুফ্যাকচারিং, মার্চেন্ডাইজিং, ভ্যাট কমপ্লায়েন্স এবং ভেক্টর প্রিপ্রেস অটোমেশনের জন্য বিশেষায়িত সফটওয়্যার ডিভিশন।"
+    },
+    {
+      "id": "nexus-ai",
+      "icon": "cpu",
+      "name": "Nexus AI",
+      "status": "rd",
+      "badge_en": "In R&D",
+      "badge_bn": "রিসার্চ ও ডেভেলপমেন্টে",
+      "productName": "Intelligent Automation & Copilots",
+      "version": "R&D Phase",
+      "market_en": "Applied AI & Workflow Automation",
+      "market_bn": "অ্যাপ্লায়েড AI ও ওয়ার্কফ্লো অটোমেশন",
+      "summary_en": "Engineering practical AI systems for document parsing, layout optimization, and domain-specific business automation.",
+      "summary_bn": "ডকুমেন্ট পার্সিং, লেআউট অপ্টিমাইজেশন এবং ডোমেইন-স্পেসিফিক বিজনেস অটোমেশনের জন্য প্র্যাকটিক্যাল AI সিস্টেম।"
+    },
+    {
+      "id": "nexus-cloud",
+      "icon": "cloud",
+      "name": "Nexus Cloud",
+      "status": "upcoming",
+      "badge_en": "Upcoming",
+      "badge_bn": "আসছে শীঘ্রই",
+      "productName": "Multi-Company SaaS Core",
+      "version": "Phase 03",
+      "market_en": "Global Multi-Tenant SaaS",
+      "market_bn": "গ্লোবাল মাল্টি-টেন্যান্ট SaaS",
+      "summary_en": "Scalable cloud workspace infrastructure powering multi-company sync, role-based access control, and secure enterprise data storage.",
+      "summary_bn": "মাল্টি-কোম্পানি সিঙ্ক, রোল-ভিত্তিক অ্যাক্সেস কন্ট্রোল এবং নিরাপদ এন্টারপ্রাইজ ডেটা স্টোরেজের ক্লাউড SaaS ইনফ্রাস্ট্রাকচার।"
+    },
+    {
+      "id": "nexus-labs",
+      "icon": "flask",
+      "name": "Nexus Digital Labs",
+      "status": "upcoming",
+      "badge_en": "Upcoming",
+      "badge_bn": "আসছে শীঘ্রই",
+      "productName": "Next-Gen Digital Products",
+      "version": "Phase 05",
+      "market_en": "Global Consumers & Creators",
+      "market_bn": "গ্লোবাল ইউজার ও ক্রিয়েটর",
+      "summary_en": "Innovation hub incubating independent cross-platform utilities, developer tools, and modern digital products for international markets.",
+      "summary_bn": "আন্তর্জাতিক মার্কেটের জন্য স্বাধীন ক্রস-প্ল্যাটফর্ম ইউটিলিটি, ডেভেলপার টুল এবং আধুনিক ডিজিটাল প্রোডাক্ট তৈরির ল্যাব।"
+    }
+  ],
+  "noa": {
+    "version": "1.1.0",
+    "releaseDate": "December 2026",
+    "downloads": {
+      "windows": {
+        "label_en": "Windows Setup (.exe)",
+        "label_bn": "Windows সেটআপ (.exe)",
+        "req": "Windows 10 / 11 (64-bit)",
+        "size": "42.4 MB",
+        "url": "https://github.com/YOUR_USERNAME/nexus-override-apparel/releases/latest",
+        "virustotal": "https://www.virustotal.com/gui/home/search",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "android": {
+        "label_en": "Android Package (.apk)",
+        "label_bn": "Android প্যাকেজ (.apk)",
+        "req": "Android 8.0+ (ARM64)",
+        "size": "28.1 MB",
+        "url": "https://github.com/YOUR_USERNAME/nexus-override-apparel/releases/latest",
+        "virustotal": "https://www.virustotal.com/gui/home/search",
+        "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
+      }
+    },
+    "sysReq": [
+      {
+        "spec_en": "Operating System",
+        "spec_bn": "অপারেটিং সিস্টেম",
+        "win": "Windows 10 / 11 (64-bit)",
+        "android": "Android 8.0 (Oreo) or newer"
+      },
+      {
+        "spec_en": "Memory (RAM)",
+        "spec_bn": "মেমোরি (RAM)",
+        "win": "4 GB min (8 GB recommended)",
+        "android": "3 GB min (4 GB+ recommended)"
+      },
+      {
+        "spec_en": "Storage Space",
+        "spec_bn": "স্টোরেজ স্পেস",
+        "win": "150 MB free disk space",
+        "android": "80 MB free storage"
+      },
+      {
+        "spec_en": "Connectivity",
+        "spec_bn": "ইন্টারনেট সংযোগ",
+        "win": "Offline-first (Internet only for cloud sync)",
+        "android": "Offline-first (Internet only for cloud sync)"
+      },
+      {
+        "spec_en": "Export Compatibility",
+        "spec_bn": "এক্সপোর্ট সাপোর্ট",
+        "win": "Print-ready PDF, Vector SVG (Adobe Illustrator / Affinity)",
+        "android": "PDF Share, WhatsApp / Print Direct"
+      }
+    ],
+    "docs": [
+      {
+        "id": "doc-install",
+        "tab_en": "1. Setup & Login",
+        "tab_bn": "১. সেটআপ ও লগইন",
+        "title_en": "First-Time Workspace Setup",
+        "title_bn": "প্রথমবার ওয়ার্কস্পেস সেটআপ",
+        "steps_en": [
+          "Install the Windows .exe or Android .apk package and open Nexus Override Apparel.",
+          "Sign in with your company user credentials or initialize a local workspace for offline mode.",
+          "Set your company header, VAT BIN number, default currency, and preferred language (English / বাংলা) inside Settings."
+        ],
+        "steps_bn": [
+          "Windows .exe অথবা Android .apk ফাইল ইনস্টল করে Nexus Override Apparel ওপেন করুন।",
+          "আপনার কোম্পানির ইউজার অ্যাকাউন্ট দিয়ে লগইন করুন অথবা অফলাইন মোডে লোকাল ওয়ার্কস্পেস শুরু করুন।",
+          "Settings থেকে কোম্পানির নাম, VAT BIN, ডিফল্ট কারেন্সি এবং ভাষা (English / বাংলা) সেট করে নিন।"
+        ]
+      },
+      {
+        "id": "doc-orders",
+        "tab_en": "2. Multi-Style PI",
+        "tab_bn": "২. মাল্টি-স্টাইল PI",
+        "title_en": "Creating Multi-Style Jobs & Automated PIs",
+        "title_bn": "মাল্টি-স্টাইল অর্ডার ও অটোমেটিক PI তৈরি",
+        "steps_en": [
+          "Open Orders → New Job and enter Buyer name, PO Number, and delivery deadline.",
+          "Add multiple styles, color-wise size ratios, GSM specifications, and pricing in pieces or dozens.",
+          "Tap 'Generate PI' to export a clean, calculation-verified Proforma Invoice PDF ready for buyer approval."
+        ],
+        "steps_bn": [
+          "Orders → New Job-এ গিয়ে বায়ারের নাম, PO নম্বর এবং ডেলিভারি তারিখ দিন।",
+          "একই জবের ভেতর একাধিক স্টাইল, কালার-ওয়াইজ সাইজ রেশিও, GSM এবং ডজন/পিস রেট যুক্ত করুন।",
+          "'Generate PI' বাটনে ক্লিক করলেই নির্ভুল হিসাবসহ প্রোফর্মা ইনভয়েস PDF তৈরি হয়ে যাবে।"
+        ]
+      },
+      {
+        "id": "doc-challan",
+        "tab_en": "3. Challan & Mushak",
+        "tab_bn": "৩. চালান ও মূসক ৬.৩",
+        "title_en": "Generating Delivery Challan & Mushak 6.3",
+        "title_bn": "ডেলিভারি চালান ও মূসক ৬.৩ প্রিন্ট",
+        "steps_en": [
+          "Select a single ready item from an active order to issue a clean Delivery Challan (multi-style excluded per factory standard).",
+          "Verify delivered quantity, carton count, and vehicle/receiver details.",
+          "Export both Delivery Challan PDF and compliant VAT Mushak 6.3 PDF with one tap for printing or sharing."
+        ],
+        "steps_bn": [
+          "অ্যাক্টিভ অর্ডার থেকে ডেলিভারির জন্য প্রস্তুত আইটেম সিলেক্ট করে ডেলিভারি চালান তৈরি করুন।",
+          "ডেলিভারি কোয়ান্টিটি, কার্টন সংখ্যা এবং রিসিভারের তথ্য যাচাই করুন।",
+          "এক ক্লিকেই প্রিন্ট-রেডি ডেলিভারি চালান PDF এবং মূসক ৬.৩ PDF এক্সপোর্ট বা শেয়ার করুন।"
+        ]
+      },
+      {
+        "id": "doc-plate",
+        "tab_en": "4. Plate & Illustrator SVG",
+        "tab_bn": "৪. প্লেট ও Illustrator SVG",
+        "title_en": "Auto-Layout Plates & Vector Die-Lines",
+        "title_bn": "অটো প্লেট লেআউট ও ভেক্টর ডাই-লাইন এক্সপোর্ট",
+        "steps_en": [
+          "Open Auto-Layout Studio and enter sheet/plate dimensions, artwork width/height, and bleed (e.g., 3mm).",
+          "Toggle Crop Marks, Front-Back Auto Mirror, and Spot UV / Foil separation plates as needed.",
+          "Export print-ready Plate PDF or raw Vector SVG—then drop the SVG straight into Adobe Illustrator or Affinity with exact 1:1 mm scaling."
+        ],
+        "steps_bn": [
+          "Auto-Layout Studio-তে প্লেটের সাইজ, আর্টওয়ার্কের মাপ এবং ব্লিড (যেমন ৩ মিমি) ইনপুট দিন।",
+          "প্রয়োজন অনুযায়ী Crop Marks, Front-Back Auto Mirror এবং Spot UV / Foil প্লেট অপশন চালু করুন।",
+          "প্রিন্ট-রেডি Plate PDF অথবা ভেক্টর SVG এক্সপোর্ট করে সরাসরি Adobe Illustrator বা Affinity-তে ১:১ মাপে ওপেন করুন।"
+        ]
+      }
+    ],
+    "changelog": [
+      {
+        "version": "v1.1.0",
+        "date": "Dec 2026",
+        "notes_en": [
+          "Added Auto-Layout Plate PDF engine with bleed, crop marks, front-back mirror, and Spot UV/Foil plates.",
+          "Introduced Vector SVG die-line export optimized for Adobe Illustrator & Affinity.",
+          "Upgraded multi-style job tracking, automated PI (dozen/GSM units), and Mushak 6.3 PDF export.",
+          "Added multi-user company login, PC–Phone cloud sync, and bilingual EN/BN interface."
+        ],
+        "notes_bn": [
+          "ব্লিড, ক্রপ মার্ক, ফ্রন্ট-ব্যাক মিরর এবং স্পট UV/ফয়েল প্লেটসহ Auto-Layout Plate PDF ইঞ্জিন যুক্ত হয়েছে।",
+          "Adobe Illustrator ও Affinity-র জন্য অপ্টিমাইজড ভেক্টর SVG ডাই-লাইন এক্সপোর্ট যোগ করা হয়েছে।",
+          "মাল্টি-স্টাইল জব ট্র্যাকিং, অটোমেটিক PI (ডজন/GSM) এবং মূসক ৬.৩ PDF এক্সপোর্ট আপগ্রেড করা হয়েছে।",
+          "মাল্টি-ইউজার কোম্পানি লগইন, PC–ফোন সিঙ্ক এবং বাংলা/ইংরেজি ভাষা সুইচিং যুক্ত হয়েছে।"
+        ]
+      },
+      {
+        "version": "v1.0.0",
+        "date": "Nov 2026",
+        "notes_en": [
+          "Initial standalone Windows (.exe) and Android (.apk) release.",
+          "Core order management, PDF delivery challan generator, and fast offline local storage."
+        ],
+        "notes_bn": [
+          "প্রথম স্ট্যান্ডঅ্যালোন Windows (.exe) এবং Android (.apk) রিলিজ।",
+          "কোর অর্ডার ম্যানেজমেন্ট, PDF ডেলিভারি চালান এবং দ্রুত অফলাইন লোকাল স্টোরেজ।"
+        ]
+      }
+    ]
+  },
+  "roadmap": [
+    {
+      "id": "phase-1",
+      "step": "01",
+      "status": "completed",
+      "votes": 48,
+      "title_en": "Company Foundation & Identity",
+      "title_bn": "কোম্পানি ফাউন্ডেশন ও ব্র্যান্ড আইডেন্টিটি",
+      "desc_en": "Establish Nexus Override Global parent architecture, independent division branding, and official modular web hub.",
+      "desc_bn": "Nexus Override Global প্যারেন্ট আর্কিটেকচার, ইন্ডিপেন্ডেন্ট ডিভিশন ব্র্যান্ডিং এবং অফিশিয়াল ওয়েব হাব প্রতিষ্ঠা।"
+    },
+    {
+      "id": "phase-2",
+      "step": "02",
+      "status": "in-progress",
+      "votes": 74,
+      "title_en": "NOA Beta → Stable Release",
+      "title_bn": "NOA বিটা → স্ট্যাবল রিলিজ",
+      "desc_en": "Production deployment of Nexus Override Apparel v1.1+ across Windows & Android with real factory feedback loops.",
+      "desc_bn": "Windows ও Android-এ Nexus Override Apparel v1.1+ এর প্রোডাকশন ডিপ্লয়মেন্ট ও ফ্যাক্টরি ফিডব্যাক আপগ্রেড।"
+    },
+    {
+      "id": "phase-3",
+      "step": "03",
+      "status": "planned",
+      "votes": 62,
+      "title_en": "Multi-Company SaaS Expansion",
+      "title_bn": "মাল্টি-কোম্পানি SaaS এক্সপানশন",
+      "desc_en": "Launch Nexus Cloud workspace infrastructure with real-time team sync, role permissions, and subscription tiers.",
+      "desc_bn": "রিয়েল-টাইম টিম সিঙ্ক, রোল পারমিশন এবং মাল্টি-কোম্পানি ক্লাউড SaaS ইনফ্রাস্ট্রাকচার চালু করা।"
+    },
+    {
+      "id": "phase-4",
+      "step": "04",
+      "status": "planned",
+      "votes": 89,
+      "title_en": "AI Products & Automation",
+      "title_bn": "AI প্রোডাক্ট ও অটোমেশন",
+      "desc_en": "Release Nexus AI modules for automated PO document parsing, smart sheet nesting, and predictive analytics.",
+      "desc_bn": "অটোমেটেড PO পার্সিং, স্মার্ট শিট নেস্টিং এবং বিজনেস অ্যানালিটিক্সের জন্য Nexus AI মডিউল লঞ্চ।"
+    },
+    {
+      "id": "phase-5",
+      "step": "05",
+      "status": "planned",
+      "votes": 67,
+      "title_en": "Global Expansion",
+      "title_bn": "গ্লোবাল এক্সপানশন",
+      "desc_en": "Scale Nexus Digital Labs and multi-region SaaS offerings to international businesses and global markets.",
+      "desc_bn": "আন্তর্জাতিক মার্কেটে Nexus Digital Labs এবং মাল্টি-রিজিয়ন SaaS প্রোডাক্ট সম্প্রসারণ।"
+    }
+  ],
+  "faqs": [
+    {
+      "q_en": "What is Nexus Override Global?",
+      "q_bn": "Nexus Override Global কী?",
+      "a_en": "Nexus Override Global is an international parent technology brand building intelligent software, AI automation, multi-company SaaS, and digital products across independent business divisions.",
+      "a_bn": "Nexus Override Global একটি আন্তর্জাতিক প্যারেন্ট টেকনোলজি ব্র্যান্ড—যা আলাদা বিজনেস ডিভিশনের মাধ্যমে ইন্টেলিজেন্ট সফটওয়্যার, AI অটোমেশন, মাল্টি-কোম্পানি SaaS এবং ডিজিটাল প্রোডাক্ট তৈরি করে।"
+    },
+    {
+      "q_en": "Is Nexus Override Apparel (NOA) your only app?",
+      "q_bn": "Nexus Override Apparel (NOA) কি আপনাদের একমাত্র অ্যাপ?",
+      "a_en": "No. NOA is our first active flagship release under Nexus Apparel Technologies. We are actively expanding our ecosystem across Nexus AI, Nexus Cloud, and Nexus Digital Labs to ship multiple independent products.",
+      "a_bn": "না। NOA হলো Nexus Apparel Technologies-এর অধীনে আমাদের প্রথম ফ্ল্যাগশিপ রিলিজ। ভবিষ্যতে Nexus AI, Nexus Cloud এবং Nexus Digital Labs থেকে আরও একাধিক স্বাধীন সফটওয়্যার ও SaaS প্রোডাক্ট আসছে।"
+    },
+    {
+      "q_en": "Which platforms does Nexus Override Apparel (NOA) support?",
+      "q_bn": "Nexus Override Apparel (NOA) কোন কোন প্ল্যাটফর্মে চলে?",
+      "a_en": "NOA ships as native standalone builds for Windows 10/11 PC (.exe) and Android 8.0+ (.apk), supporting offline-first local storage and optional PC–Phone sync.",
+      "a_bn": "NOA সরাসরি Windows 10/11 PC (.exe) এবং Android 8.0+ (.apk)-এ চলে। এতে অফলাইন-ফার্স্ট লোকাল স্টোরেজ ও অপশনাল PC–ফোন সিঙ্ক সুবিধা রয়েছে।"
+    },
+    {
+      "q_en": "Can NOA export print-ready vector die-lines for Adobe Illustrator?",
+      "q_bn": "NOA থেকে কি Adobe Illustrator-এর জন্য ভেক্টর ডাই-লাইন এক্সপোর্ট করা যায়?",
+      "a_en": "Yes. The Auto-Layout Plate Studio generates print-ready PDFs (with bleed, crop marks, auto-mirror back plates, and Spot UV/Foil) plus exact 1:1 vector SVG files ready for Adobe Illustrator and Affinity.",
+      "a_bn": "হ্যাঁ। এর Auto-Layout Plate Studio থেকে ব্লিড, ক্রপ মার্ক, ফ্রন্ট-ব্যাক মিরর এবং স্পট UV/ফয়েলসহ প্রিন্ট-রেডি PDF এবং Adobe Illustrator ও Affinity-র জন্য ১:১ ভেক্টর SVG এক্সপোর্ট করা যায়।"
+    },
+    {
+      "q_en": "How can I follow upcoming Nexus Override Global releases?",
+      "q_bn": "আসন্ন নতুন প্রোডাক্টগুলোর আপডেট কীভাবে পাব?",
+      "a_en": "Check our public Roadmap page to see active milestones, or click 'Notify Me' on any upcoming product or division to get early access alerts via email.",
+      "a_bn": "আমাদের পাবলিক Roadmap পেজে চলমান মাইলস্টোনগুলো দেখতে পারেন, অথবা যেকোনো আপকামিং প্রোডাক্ট বা ডিভিশনের 'Notify Me' বাটনে ইমেইল দিয়ে আর্লি অ্যাক্সেস আপডেট পেতে পারেন।"
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Override Global — Intelligent Software, AI &amp; SaaS</title>
+  <meta name="description" content="Nexus Override Global is an international parent technology company building intelligent software, AI-powered solutions, SaaS, and digital products across independent divisions." />
+
+  <meta property="og:title" content="Nexus Override Global" />
+  <meta property="og:description" content="Parent technology company behind Nexus Apparel Technologies (NOA), Nexus AI, Nexus Cloud, and Nexus Digital Labs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/images/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="./assets/images/og-banner.png" />
+  <meta name="theme-color" content="#08080a" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- Unified Navbar (Desktop/Web Top Bar + ☰ Drawer available on BOTH Desktop & Mobile, Zero Three-Dot Menu) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#/home" class="brand" data-route="home">
+        <img src="./assets/icons/favicon.svg" alt="Nexus Override Global Logo" />
+        <span>Nexus Override Global</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#/home" class="nav-link active" data-route="home" data-i18n="nav_home">Home</a>
+        <a href="#/products" class="nav-link" data-route="products" data-i18n="nav_products">Products</a>
+        <a href="#/divisions" class="nav-link" data-route="divisions" data-i18n="nav_divisions">Divisions</a>
+        <a href="#/roadmap" class="nav-link" data-route="roadmap" data-i18n="nav_roadmap">Roadmap</a>
+        <a href="#/about" class="nav-link" data-route="about" data-i18n="nav_about">About</a>
+        <a href="#/contact" class="nav-link" data-route="contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-search-pill desktop-only" data-open-modal="cmdModal" aria-label="Quick Search">
+          <span data-i18n="nav_search">Search</span>
+          <span class="nav-kbd">Ctrl+K</span>
+        </button>
+        <button class="icon-btn menu-drawer-btn" id="openDrawerBtn" aria-label="Open menu" title="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Unified Right-Side Navigation Drawer (Works identically on Desktop/Web & Mobile) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="navDrawer" aria-label="Site Navigation Drawer">
+    <div class="drawer-header">
+      <strong data-i18n="drawer_title">Nexus Override Global</strong>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Close menu">✕</button>
+    </div>
+
+    <button class="btn btn-secondary btn-sm" style="justify-content:space-between;margin-bottom:4px" data-open-modal="cmdModal">
+      <span data-i18n="drawer_search">Quick Search (Ctrl+K)</span>
+      <span>⌕</span>
+    </button>
+
+    <div class="drawer-section-label" data-i18n="drawer_sec_pages">Navigation</div>
+    <button class="drawer-link active" data-route="home" data-i18n="nav_home">Home</button>
+    <button class="drawer-link" data-route="products" data-i18n="nav_products">Products</button>
+    <button class="drawer-link" data-route="divisions" data-i18n="nav_divisions">Divisions</button>
+    <button class="drawer-link" data-route="roadmap" data-i18n="nav_roadmap">Roadmap</button>
+    <button class="drawer-link" data-route="about" data-i18n="nav_about">About</button>
+    <button class="drawer-link" data-route="contact" data-i18n="nav_contact">Contact</button>
+
+    <div class="drawer-section-label" data-i18n="drawer_sec_flagship">Active Flagship</div>
+    <button class="drawer-link" data-route="noa" data-i18n="drawer_noa_link">Nexus Override Apparel (NOA)</button>
+
+    <div class="drawer-footer">
+      <button class="btn btn-accent" data-open-modal="downloadModal" data-i18n="drawer_noa_dl">Download NOA v1.1.0</button>
+      <div class="drawer-legal-row">
+        <button class="drawer-sub-link" data-open-modal="privacyModal" data-i18n="menu_privacy">Privacy Policy</button>
+        <span class="drawer-sep">·</span>
+        <button class="drawer-sub-link" data-open-modal="termsModal" data-i18n="menu_terms">Terms of Use</button>
+      </div>
+      <div class="lang-switcher" style="justify-content:center" role="group" aria-label="Drawer language switcher">
+        <span style="padding-left:4px">🌐</span>
+        <button class="lang-btn active" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="bn">বাংলা</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- VIEW 1: HOME (Parent Company First) -->
+    <section id="view-home" class="view active">
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero reveal">
+            <span class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">Parent Technology Company · Multi-Product Ecosystem</span></span>
+            <h1 data-i18n="hero_title">Engineering Intelligent Software, AI &amp; Digital Products for Global Scale.</h1>
+            <p data-i18n="hero_desc">Nexus Override Global is an international parent technology brand building independent software, AI automation, and scalable SaaS products—starting with Nexus Override Apparel (NOA) and expanding across four divisions.</p>
+            <div class="btn-group">
+              <button class="btn btn-accent" data-route="products" data-i18n="hero_cta_primary">Explore Products</button>
+              <button class="btn btn-secondary" data-route="roadmap" data-i18n="hero_cta_secondary">View Roadmap</button>
+            </div>
+          </div>
+
+          <!-- Auto-Cycling Multi-Product & Ecosystem Showcase Window -->
+          <div id="heroShowcaseWindow" class="app-window reveal">
+            <div class="app-window-bar">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <span id="heroWinTitle" class="mono">Nexus Override Global</span>
+              <span id="heroWinTag" class="badge badge-rd">Ecosystem</span>
+            </div>
+            <div id="heroWinBody" class="app-window-body"></div>
+            <div class="showcase-dots">
+              <div id="heroSlideDots" class="slide-dot-group"></div>
+              <button id="heroWinCta" class="mono" style="font-size:0.74rem;color:#a5b4fc" data-route="products">All Products →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip reveal">
+          <div class="metric-box"><div class="metric-value" data-i18n="metric_1_val">4 Divisions</div><div class="metric-label" data-i18n="metric_1_lbl">Independent Brand Ecosystem</div></div>
+          <div class="metric-box"><div class="metric-value" data-i18n="metric_2_val">NOA v1.1.0</div><div class="metric-label" data-i18n="metric_2_lbl">First Active Flagship Release</div></div>
+          <div class="metric-box"><div class="metric-value" data-i18n="metric_3_val">Multi-Platform</div><div class="metric-label" data-i18n="metric_3_lbl">Windows, Android &amp; Cloud SaaS</div></div>
+          <div class="metric-box"><div class="metric-value" data-i18n="metric_4_val">5 Phases</div><div class="metric-label" data-i18n="metric_4_lbl">Global Development Roadmap</div></div>
+        </div>
+
+        <!-- Asymmetric Bento Ecosystem Grid -->
+        <div class="section">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px">
+            <div class="section-header" style="margin-bottom:0">
+              <span class="eyebrow"><span class="dot"></span><span data-i18n="bento_eyebrow">Product &amp; Division Ecosystem</span></span>
+              <h2 class="section-title" data-i18n="bento_title">One Parent Brand. Multiple Independent Products.</h2>
+              <p class="section-desc" data-i18n="bento_desc">NOA is just our beginning. Every division is built to ship focused software, AI systems, and SaaS platforms for global markets.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" data-route="products" data-i18n="bento_view_all">View All Products →</button>
+          </div>
+          <div id="homeBentoGrid" class="bento-home"></div>
+        </div>
+
+        <!-- 5 Bilingual FAQs -->
+        <div class="section reveal">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span><span data-i18n="faq_eyebrow">Support &amp; Clarity</span></span>
+            <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+          </div>
+          <div id="faqList" class="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PRODUCTS CATALOG (Scalable Multi-App Directory) -->
+    <section id="view-products" class="view">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="dot"></span><span data-i18n="prod_eyebrow">Product Portfolio</span></span>
+          <h2 class="section-title" data-i18n="prod_title">Software &amp; Platforms Built by Nexus Override Global</h2>
+          <p class="section-desc" data-i18n="prod_desc">Discover our live flagship release alongside upcoming AI, cloud SaaS, and digital utility products across our divisions.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-prod-filter="all" data-i18n="pf_all">All Products</button>
+          <button class="filter-btn" data-prod-filter="available" data-i18n="pf_avail">Available Now</button>
+          <button class="filter-btn" data-prod-filter="development" data-i18n="pf_dev">In R&amp;D</button>
+          <button class="filter-btn" data-prod-filter="upcoming" data-i18n="pf_up">Upcoming</button>
+        </div>
+
+        <div id="productsGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DIVISIONS -->
+    <section id="view-divisions" class="view">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="dot"></span><span data-i18n="div_eyebrow">Business Divisions</span></span>
+          <h2 class="section-title" data-i18n="div_title">Independent Divisions Under Nexus Override Global</h2>
+          <p class="section-desc" data-i18n="div_desc">Each division carries independent product branding while sharing unified engineering and design standards.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-div-filter="all" data-i18n="filter_all">All Divisions</button>
+          <button class="filter-btn" data-div-filter="active" data-i18n="filter_active">Active</button>
+          <button class="filter-btn" data-div-filter="rd" data-i18n="filter_rd">In R&amp;D</button>
+          <button class="filter-btn" data-div-filter="upcoming" data-i18n="filter_upcoming">Upcoming</button>
+        </div>
+
+        <div id="divisionsGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: NOA PRODUCT DETAIL PAGE -->
+    <section id="view-noa" class="view">
+      <div class="container">
+        <div style="margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" data-route="products" data-i18n="noa_back">← Back to All Products</button>
+        </div>
+
+        <div class="hero reveal">
+          <span class="eyebrow"><span class="dot"></span><span data-i18n="noa_eyebrow">Nexus Apparel Technologies · Flagship #01</span></span>
+          <h1 data-i18n="noa_title">Nexus Override Apparel (NOA)</h1>
+          <p data-i18n="noa_desc">Built for garments accessories manufacturers, merchandisers, and prepress designers. Manage multi-style jobs, automated PIs, PDF delivery challans, Mushak 6.3, and Illustrator-ready vector plate layouts on Windows PC and Android.</p>
+          <div class="btn-group">
+            <button id="noaSmartDownloadBtn" class="btn btn-accent" data-open-modal="downloadModal">Download NOA v1.1.0</button>
+            <button class="btn btn-secondary" data-route="contact" data-i18n="noa_demo_btn">Request Enterprise Demo</button>
+          </div>
+        </div>
+
+        <div class="section reveal">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span><span data-i18n="noa_feat_eyebrow">Interactive Feature Tour</span></span>
+            <h2 class="section-title" data-i18n="noa_feat_title">Engineered for Real Factory &amp; Prepress Workflows</h2>
+          </div>
+          <div id="noaFeatureTabs" class="tabs-bar"></div>
+          <div id="noaFeatureStage" class="card feature-stage"></div>
+        </div>
+
+        <div class="section reveal">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span><span data-i18n="noa_sandbox_eyebrow">Try Before Download</span></span>
+            <h2 class="section-title" data-i18n="noa_sandbox_title">Live Auto-Layout Plate Previewer</h2>
+            <p class="section-desc" data-i18n="noa_sandbox_desc">Pick a preset or enter custom mm dimensions to calculate plate ups, bleed, crop marks, and export a real vector SVG die-line.</p>
+          </div>
+          <div class="card sandbox-wrap">
+            <div>
+              <div class="preset-row">
+                <button class="preset-chip active" data-preset="hangtag">Hangtag 50×90</button>
+                <button class="preset-chip" data-preset="carelabel">Care Label 35×70</button>
+                <button class="preset-chip" data-preset="sticker">Sticker 60×60</button>
+                <button class="preset-chip" data-preset="card">Card 85×55</button>
+              </div>
+              <div class="grid-2" style="gap:10px">
+                <div class="control-group"><label data-i18n="sb_plate_w">Plate Width (mm)</label><input id="sbPlateW" type="number" value="450" min="150" max="1000" /></div>
+                <div class="control-group"><label data-i18n="sb_plate_h">Plate Height (mm)</label><input id="sbPlateH" type="number" value="320" min="150" max="1000" /></div>
+              </div>
+              <div class="grid-2" style="gap:10px">
+                <div class="control-group"><label data-i18n="sb_art_w">Artwork W (mm)</label><input id="sbArtW" type="number" value="50" min="15" max="300" /></div>
+                <div class="control-group"><label data-i18n="sb_art_h">Artwork H (mm)</label><input id="sbArtH" type="number" value="90" min="15" max="300" /></div>
+              </div>
+              <div class="control-group"><label data-i18n="sb_bleed">Bleed (mm)</label><input id="sbBleed" type="number" value="3" min="0" max="10" /></div>
+              <label class="toggle-row"><span data-i18n="sb_crop">Show Crop Marks</span><input id="sbCrop" type="checkbox" checked /></label>
+              <label class="toggle-row"><span data-i18n="sb_mirror">Front-Back Auto Mirror</span><input id="sbMirror" type="checkbox" /></label>
+              <label class="toggle-row"><span data-i18n="sb_uv">Spot UV / Foil Plate</span><input id="sbSpotUv" type="checkbox" /></label>
+            </div>
+            <div class="svg-stage">
+              <svg id="plateSvg" aria-label="Live Auto-Layout Plate SVG Preview"></svg>
+              <div class="sandbox-footer">
+                <div id="sandboxStats" class="sandbox-stats mono"></div>
+                <button id="sbExportBtn" class="btn btn-secondary btn-sm" data-i18n="sb_export">Download Sample .SVG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section reveal">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span><span data-i18n="noa_docs_eyebrow">Quick Start Guide</span></span>
+            <h2 class="section-title" data-i18n="noa_docs_title">Mini Documentation</h2>
+          </div>
+          <div id="noaDocsTabs" class="tabs-bar"></div>
+          <div id="noaDocsBody" class="card"></div>
+        </div>
+
+        <div class="section reveal">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="noa_sys_title">System Requirements</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th data-i18n="sys_col_spec">Specification</th>
+                  <th data-i18n="sys_col_win">Windows PC (.exe)</th>
+                  <th data-i18n="sys_col_and">Android (.apk)</th>
+                </tr>
+              </thead>
+              <tbody id="sysReqBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section reveal">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="noa_changelog_title">Release History (Changelog)</h2>
+          </div>
+          <div id="noaChangelog" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: 5-PHASE ROADMAP (RESTORED) -->
+    <section id="view-roadmap" class="view">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="dot"></span><span data-i18n="rm_eyebrow">Development &amp; Growth Plan</span></span>
+          <h2 class="section-title" data-i18n="rm_title">5-Phase Global Expansion Roadmap</h2>
+          <p class="section-desc" data-i18n="rm_desc">Track our step-by-step progression from company foundation and NOA stable release to multi-company SaaS, Nexus AI, and global expansion.</p>
+        </div>
+
+        <div class="card progress-card reveal">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <strong data-i18n="rm_progress_lbl">Overall Company Roadmap Progress</strong>
+            <span id="roadmapProgressPct" class="mono" style="color:#6ee7b7;font-weight:700">38%</span>
+          </div>
+          <div class="progress-track">
+            <div id="roadmapProgressFill" class="progress-fill" style="width:38%"></div>
+          </div>
+        </div>
+
+        <div id="roadmapBoard" class="grid-3 reveal"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: ABOUT (Focused Parent Brand — Internal 10 Departments Kept Private) -->
+    <section id="view-about" class="view">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="dot"></span><span data-i18n="about_eyebrow">About Nexus Override Global</span></span>
+          <h2 class="section-title" data-i18n="about_title">An International Parent Brand. Built Step by Step.</h2>
+          <p class="section-desc" data-i18n="about_desc">Founded by Sifat Kazi, Nexus Override Global operates with independent product branding so every software, AI, and SaaS product can lead its own market without losing global cohesion.</p>
+        </div>
+
+        <div class="card arch-tree reveal">
+          <div class="mono" style="font-size:0.78rem;color:var(--text-subtle)" data-i18n="about_arch_title">Parent-to-Division Architecture</div>
+          <div class="arch-parent">
+            <strong style="font-size:1.1rem">Nexus Override Global</strong>
+            <div class="mono" style="font-size:0.76rem;color:#c7d2fe;margin-top:3px">Parent Company · Software, AI, SaaS &amp; Digital Products</div>
+          </div>
+          <div class="arch-connector"></div>
+          <div class="arch-children">
+            <div class="arch-node">
+              <span class="badge badge-active">Active</span>
+              <div style="font-weight:700;margin-top:8px;font-size:0.92rem">Nexus Apparel Tech</div>
+              <div class="mono" style="font-size:0.74rem;color:var(--text-subtle);margin-top:3px">NOA v1.1.0</div>
+            </div>
+            <div class="arch-node">
+              <span class="badge badge-rd">In R&amp;D</span>
+              <div style="font-weight:700;margin-top:8px;font-size:0.92rem">Nexus AI</div>
+              <div class="mono" style="font-size:0.74rem;color:var(--text-subtle);margin-top:3px">Automation</div>
+            </div>
+            <div class="arch-node">
+              <span class="badge badge-planned">Upcoming</span>
+              <div style="font-weight:700;margin-top:8px;font-size:0.92rem">Nexus Cloud</div>
+              <div class="mono" style="font-size:0.74rem;color:var(--text-subtle);margin-top:3px">Multi-Company SaaS</div>
+            </div>
+            <div class="arch-node">
+              <span class="badge badge-planned">Upcoming</span>
+              <div style="font-weight:700;margin-top:8px;font-size:0.92rem">Nexus Digital Labs</div>
+              <div class="mono" style="font-size:0.74rem;color:var(--text-subtle);margin-top:3px">Global Products</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section reveal">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span><span data-i18n="about_prin_eyebrow">How We Build</span></span>
+            <h2 class="section-title" data-i18n="about_prin_title">Core Engineering Principles</h2>
+          </div>
+          <div class="grid-3">
+            <div class="card spotlight-card">
+              <div class="mono" style="font-size:0.78rem;color:#a5b4fc">01</div>
+              <h3 data-i18n="prin_1_title">Focused Multi-Product Vision</h3>
+              <p data-i18n="prin_1_desc">We ship one reliable product at a time—building real value in each division before expanding into the next.</p>
+            </div>
+            <div class="card spotlight-card">
+              <div class="mono" style="font-size:0.78rem;color:#a5b4fc">02</div>
+              <h3 data-i18n="prin_2_title">Native Speed &amp; Offline-First</h3>
+              <p data-i18n="prin_2_desc">Fast desktop, mobile, and cloud-ready software that stays dependable even without constant internet.</p>
+            </div>
+            <div class="card spotlight-card">
+              <div class="mono" style="font-size:0.78rem;color:#a5b4fc">03</div>
+              <h3 data-i18n="prin_3_title">Clean, Privacy-First Design</h3>
+              <p data-i18n="prin_3_desc">Minimalist interfaces, transparent SHA-256 release verification, and zero invasive ad trackers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: CONTACT -->
+    <section id="view-contact" class="view">
+      <div class="container">
+        <div class="grid-2" style="align-items:start">
+          <div class="reveal">
+            <span class="eyebrow"><span class="dot"></span><span data-i18n="contact_eyebrow">Contact &amp; Partnerships</span></span>
+            <h2 class="section-title" data-i18n="contact_title">Start a Conversation</h2>
+            <p class="section-desc" data-i18n="contact_desc">Inquire about Nexus Override Global partnerships, enterprise licensing, NOA demos, or technical support.</p>
+            <div class="card" style="margin-top:24px">
+              <div class="mono" style="font-size:0.78rem;color:var(--text-subtle)">DIRECT EMAIL</div>
+              <div style="margin-top:6px;font-weight:600">contact@nexusoverride.com</div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="card reveal">
+            <div class="control-group">
+              <label for="cName" data-i18n="c_name">Your Name</label>
+              <input id="cName" name="name" class="form-input" required placeholder="Sifat Kazi" />
+            </div>
+            <div class="control-group">
+              <label for="cEmail" data-i18n="c_email">Work Email</label>
+              <input id="cEmail" name="email" type="email" class="form-input" required placeholder="you@company.com" />
+            </div>
+            <div class="control-group">
+              <label for="cTopic" data-i18n="c_topic">Inquiry Type</label>
+              <select id="cTopic" name="subject" class="form-select">
+                <option value="Product Demo" data-i18n="c_topic_demo">Product Demo / Evaluation</option>
+                <option value="Enterprise Licensing" data-i18n="c_topic_license">Enterprise Licensing</option>
+                <option value="Business Partnership" data-i18n="c_topic_partner">Business Partnership</option>
+                <option value="Technical Support" data-i18n="c_topic_support">Technical Support</option>
+                <option value="General Inquiry" data-i18n="c_topic_general">General Inquiry</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="cMsg" data-i18n="c_msg">Message</label>
+              <textarea id="cMsg" name="message" rows="4" class="form-textarea" required placeholder="..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width:100%" data-i18n="contact_send">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#/home" class="brand" data-route="home">
+            <img src="./assets/icons/favicon.svg" alt="Nexus Override Global" />
+            <span>Nexus Override Global</span>
+          </a>
+          <p style="color:var(--text-muted);font-size:0.87rem;margin-top:12px;max-width:300px" data-i18n="footer_desc">International parent technology company building intelligent software, AI-powered solutions, SaaS, and digital products.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_company">Company</h4>
+          <div class="footer-links">
+            <button class="footer-link" data-route="home" data-i18n="nav_home">Home</button>
+            <button class="footer-link" data-route="divisions" data-i18n="nav_divisions">Divisions</button>
+            <button class="footer-link" data-route="roadmap" data-i18n="nav_roadmap">Roadmap</button>
+            <button class="footer-link" data-route="about" data-i18n="nav_about">About</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_products">Products</h4>
+          <div class="footer-links">
+            <button class="footer-link" data-route="products" data-i18n="pf_all">All Products</button>
+            <button class="footer-link" data-route="noa">Nexus Override Apparel (NOA)</button>
+            <button class="footer-link" data-route="contact" data-i18n="nav_contact">Contact</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_legal">Legal &amp; Quick Access</h4>
+          <div class="footer-links">
+            <button class="footer-link" data-open-modal="privacyModal" data-i18n="footer_privacy">Privacy Policy</button>
+            <button class="footer-link" data-open-modal="termsModal" data-i18n="footer_terms">Terms of Use</button>
+            <button class="footer-link" data-open-modal="cmdModal" data-i18n="footer_cmd">Command Palette (Ctrl+K)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Nexus Override Global. All rights reserved.</span>
+        <span class="status-pill"><span class="status-dot"></span><span data-i18n="status_ok">All Systems Operational</span></span>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <span style="padding-left:6px">🌐</span>
+          <button class="lang-btn active" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Modal -->
+  <div class="modal-backdrop" id="downloadModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong data-i18n="modal_dl_title">Download Nexus Override Apparel</strong>
+        <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div id="downloadModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Real Notify Me Modal -->
+  <div class="modal-backdrop" id="notifyModal">
+    <div class="modal-box" style="max-width:460px">
+      <div class="modal-header">
+        <strong data-i18n="modal_notify_title">Get Launch Updates</strong>
+        <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:14px" data-i18n="modal_notify_desc">Enter your email to be notified when this product or division opens early access.</p>
+      <div class="badge badge-rd" id="notifyDivisionLabel" style="margin-bottom:14px">Nexus AI</div>
+      <form id="notifyForm">
+        <input type="hidden" id="notifyDivisionInput" name="division" value="Nexus AI" />
+        <div class="control-group">
+          <label for="notifyEmail" data-i18n="c_email">Work Email</label>
+          <input id="notifyEmail" name="email" type="email" class="form-input" required placeholder="you@company.com" />
+        </div>
+        <button type="submit" class="btn btn-accent" style="width:100%" data-i18n="modal_notify_btn">Subscribe for Early Access</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Keyboard-Navigable Command Palette Modal -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="modal-box" style="padding:0;max-width:520px">
+      <input id="cmdInput" class="cmd-input" data-i18n-placeholder="cmd_placeholder" placeholder="Type a command, product, or page name..." />
+      <div id="cmdList" class="cmd-list"></div>
+      <div class="cmd-footer mono">
+        <span>↑↓ Navigate</span>
+        <span>↵ Select</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Modal -->
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong data-i18n="modal_privacy_title">Privacy Policy</strong>
+        <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.9rem" data-i18n="modal_privacy_body"></p>
+    </div>
+  </div>
+
+  <!-- Terms Modal -->
+  <div class="modal-backdrop" id="termsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong data-i18n="modal_terms_title">Terms of Use</strong>
+        <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.9rem" data-i18n="modal_terms_body"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

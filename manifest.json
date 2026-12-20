@@ -1,0 +1,16 @@
+{
+  "name": "Nexus Override Global",
+  "short_name": "Nexus Override",
+  "description": "International Technology Company building Intelligent Software, AI-powered Solutions, SaaS, and Innovative Digital Products.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "./assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
