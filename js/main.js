@@ -34,17 +34,93 @@ function detectOS() {
   return /Android/i.test(navigator.userAgent || "") ? "android" : "windows";
 }
 
+let versionObserverStarted = false;
+
+function syncVersionInDom(ver, root = document.body) {
+  if (!ver || !root) return;
+  const target = `v${ver}`;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest("#noaChangelog, script, style, textarea, input")) continue;
+    const next = node.nodeValue.replace(/\bv\d+\.\d+\.\d+\b/gi, target);
+    if (next !== node.nodeValue) node.nodeValue = next;
+  }
+}
+
+function enableAutoVersionSync(data) {
+  const ver = data?.noa?.version;
+  if (!ver) return;
+  syncVersionInDom(ver, document.body);
+  if (versionObserverStarted) return;
+  versionObserverStarted = true;
+  const observer = new MutationObserver((mutations) => {
+    const currentVer = appData?.noa?.version;
+    if (!currentVer) return;
+    mutations.forEach((m) => {
+      if (m.target && m.target.nodeType === Node.ELEMENT_NODE) {
+        syncVersionInDom(currentVer, m.target);
+      }
+    });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
+/* Live GitHub Releases Auto-Sync (Version, Sizes, Links & Changelog) */
 async function syncGitHubRelease(data) {
   const repo = data?.company?.githubRepo;
-  if (!repo || repo.includes("YOUR_USERNAME")) return;
+  if (!repo || repo.includes("YOUR_USERNAME")) {
+    enableAutoVersionSync(data);
+    return;
+  }
   try {
     const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
     if (!res.ok) return;
     const rel = await res.json();
-    if (rel.tag_name) data.noa.version = rel.tag_name.replace(/^v/i, "");
+
+    if (rel.tag_name) {
+      const ver = rel.tag_name.replace(/^v/i, "");
+      const tagLabel = `v${ver}`;
+      data.noa.version = ver;
+
+      if (Array.isArray(data.divisions)) {
+        const noaDiv = data.divisions.find((d) => d.id === "apparel-tech" || d.status === "active");
+        if (noaDiv) noaDiv.version = tagLabel;
+      }
+
+      if (Array.isArray(data.products)) {
+        const noaProd = data.products.find((p) => p.id === "noa" || p.status === "active");
+        if (noaProd) {
+          noaProd.version = tagLabel;
+          if (noaProd.badge_en) noaProd.badge_en = noaProd.badge_en.replace(/\bv\d+\.\d+\.\d+\b/gi, tagLabel);
+          if (noaProd.badge_bn) noaProd.badge_bn = noaProd.badge_bn.replace(/\bv\d+\.\d+\.\d+\b/gi, tagLabel);
+        }
+      }
+
+      if (Array.isArray(data.noa?.changelog)) {
+        const exists = data.noa.changelog.some((c) => c.version.toLowerCase() === tagLabel.toLowerCase());
+        if (!exists) {
+          const dt = rel.published_at
+            ? new Date(rel.published_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })
+            : "Latest";
+          const notes = (rel.body || "")
+            .split(/\r?\n/)
+            .map((line) => line.replace(/^[-*•]\s*/, "").trim())
+            .filter(Boolean);
+          data.noa.changelog.unshift({
+            version: tagLabel,
+            date: dt,
+            notes_en: notes.length ? notes : [`Latest Windows (.exe) and Android (.apk) release (${tagLabel}).`],
+            notes_bn: notes.length ? notes : [`Windows (.exe) ও Android (.apk)-এর সর্বশেষ রিলিজ (${tagLabel})।`]
+          });
+        }
+      }
+    }
+
     if (Array.isArray(rel.assets)) {
-      const exe = rel.assets.find((a) => a.name.endsWith(".exe"));
-      const apk = rel.assets.find((a) => a.name.endsWith(".apk"));
+      const exe = rel.assets.find((a) => a.name.toLowerCase().endsWith(".exe"));
+      const apk = rel.assets.find((a) => a.name.toLowerCase().endsWith(".apk"));
       if (exe) {
         data.noa.downloads.windows.url = exe.browser_download_url;
         data.noa.downloads.windows.size = `${(exe.size / 1048576).toFixed(1)} MB`;
@@ -54,9 +130,12 @@ async function syncGitHubRelease(data) {
         data.noa.downloads.android.size = `${(apk.size / 1048576).toFixed(1)} MB`;
       }
     }
-  } catch {}
+  } catch {
+    // Gracefully keep products.json defaults
+  } finally {
+    enableAutoVersionSync(data);
+  }
 }
-
 /* 1. Auto-Cycling Multi-Product Company Showcase Window */
 function getHeroSlides() {
   const bn = currentLang === "bn";
