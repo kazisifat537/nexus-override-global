@@ -14,8 +14,8 @@
       "division": "Nexus Apparel Technologies",
       "name": "Nexus Override Apparel (NOA)",
       "status": "available",
-      "badge_en": "Available Now · v1.1.0",
-      "badge_bn": "এখন উপলব্ধ · v1.1.0",
+      "badge_en": "Available Now ·  v1.2.0",
+      "badge_bn": "এখন উপলব্ধ ·  v1.2.0",
       "platforms_en": "Windows (.exe) · Android (.apk)",
       "platforms_bn": "Windows (.exe) · Android (.apk)",
       "summary_en": "Our first flagship product—built for garments accessories operations with multi-style jobs, automated PIs, PDF delivery challans, Mushak 6.3, and Illustrator-ready vector plate layouts.",
@@ -121,7 +121,7 @@
     }
   ],
   "noa": {
-    "version": "1.1.0",
+    "version": "v1.2.0",
     "releaseDate": "December 2026",
     "downloads": {
       "windows": {
@@ -137,7 +137,7 @@
         "label_en": "Android Package (.apk)",
         "label_bn": "Android প্যাকেজ (.apk)",
         "req": "Android 8.0+ (ARM64)",
-        "size": "28.1 MB",
+        "size": "59.6 MB",
         "url": "https://github.com/kazisifat537/nexus-override-global/releases/latest",
         "virustotal": "https://www.virustotal.com/gui/home/search",
         "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
@@ -247,7 +247,7 @@
     ],
     "changelog": [
       {
-        "version": "v1.1.0",
+        "version": " v1.2.0",
         "date": "Dec 2026",
         "notes_en": [
           "Added Auto-Layout Plate PDF engine with bleed, crop marks, front-back mirror, and Spot UV/Foil plates.",
@@ -263,7 +263,7 @@
         ]
       },
       {
-        "version": "v1.0.0",
+        "version": " v1.2.0",
         "date": "Nov 2026",
         "notes_en": [
           "Initial standalone Windows (.exe) and Android (.apk) release.",
