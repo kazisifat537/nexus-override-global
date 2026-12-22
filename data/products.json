@@ -3,7 +3,7 @@
     "name": "Nexus Override Global",
     "founder": "Sifat Kazi",
     "email": "contact@nexusoverride.com",
-    "githubRepo": "Sifat_Kazi/nexus-override-global",
+    "githubRepo": "SifatKazi537/nexus-override-global",
     "web3formsKey": "35eaed46-1a0f-4c80-ada0-9c799cdecf69",
     "overallProgress": 38
   },
@@ -129,7 +129,7 @@
         "label_bn": "Windows সেটআপ (.exe)",
         "req": "Windows 10 / 11 (64-bit)",
         "size": "42.4 MB",
-        "url": "https://github.com/Sifat_Kazi/nexus-override-global/releases/latest",
+        "url": "https://github.com/SifatKazi537/nexus-override-global/releases/latest",
         "virustotal": "https://www.virustotal.com/gui/home/search",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
@@ -138,7 +138,7 @@
         "label_bn": "Android প্যাকেজ (.apk)",
         "req": "Android 8.0+ (ARM64)",
         "size": "28.1 MB",
-        "url": "https://github.com/Sifat_Kazi/nexus-override-global/releases/latest",
+        "url": "https://github.com/SifatKazi537/nexus-override-global/releases/latest",
         "virustotal": "https://www.virustotal.com/gui/home/search",
         "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
       }
