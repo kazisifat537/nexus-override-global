@@ -128,10 +128,10 @@
         "label_en": "Windows Setup (.exe)",
         "label_bn": "Windows সেটআপ (.exe)",
         "req": "Windows 10 / 11 (64-bit)",
-        "size": "42.4 MB",
+        "size": "14.1 MB",
         "url": "https://github.com/kazisifat537/nexus-override-global/releases/latest",
-        "virustotal": "https://www.virustotal.com/gui/home/search",
-        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "virustotal": "https://www.virustotal.com/gui/file/5fad855a5e520574591e005f98130555027db3703aa41169a9b9ad7ddc588fe7"
+        "sha256": "5fad855a5e520574591e005f98130555027db3703aa41169a9b9ad7ddc588fe7",
       },
       "android": {
         "label_en": "Android Package (.apk)",
@@ -139,8 +139,8 @@
         "req": "Android 8.0+ (ARM64)",
         "size": "59.6 MB",
         "url": "https://github.com/kazisifat537/nexus-override-global/releases/latest",
-        "virustotal": "https://www.virustotal.com/gui/home/search",
-        "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
+        "virustotal": "https://www.virustotal.com/gui/file/cbca12e9384c50ce33c48c7eacbe8b1058c4aea1461d7c5a3b0d2052901c4d74"
+        "sha256": "cbca12e9384c50ce33c48c7eacbe8b1058c4aea1461d7c5a3b0d2052901c4d74",
       }
     },
     "sysReq": [
