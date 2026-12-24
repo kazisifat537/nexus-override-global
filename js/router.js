@@ -1,6 +1,7 @@
 // Click-first + Hash-synced SPA Router with Scroll-Reveal Re-trigger
 const VALID_ROUTES = ["home", "products", "divisions", "noa", "roadmap", "about", "contact"];
 let revealObserver = null;
+let currentRoute = null;
 
 export function getRouteFromHash() {
   const raw = window.location.hash.replace(/^#\/?/, "").trim().toLowerCase();
@@ -13,6 +14,10 @@ export function refreshRevealObserver() {
   if (!activeView) return;
 
   const targets = activeView.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    targets.forEach((el) => el.classList.add("visible"));
+    return;
+  }
   revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -40,6 +45,8 @@ export function refreshRevealObserver() {
 
 export function navigateTo(route, updateHash = true) {
   const target = VALID_ROUTES.includes(route) ? route : "home";
+  const changed = currentRoute !== target;
+  currentRoute = target;
 
   document.querySelectorAll(".view").forEach((section) => {
     section.classList.toggle("active", section.id === `view-${target}`);
@@ -50,29 +57,38 @@ export function navigateTo(route, updateHash = true) {
     const r = el.dataset.route;
     const isActive = r === target || (target === "noa" && r === "products" && el.classList.contains("nav-link"));
     el.classList.toggle("active", isActive);
+    if (el.matches(".nav-link, .drawer-link")) {
+      if (isActive) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+    }
   });
 
   if (updateHash && window.location.hash !== `#/${target}`) {
-    history.replaceState(null, "", `#/${target}`);
+    history.pushState(null, "", `#/${target}`);
   }
 
-  window.scrollTo({ top: 0, behavior: "instant" });
+  if (changed) window.scrollTo({ top: 0, behavior: "instant" });
   refreshRevealObserver();
 }
 
 export function initRouter(onNavigateCallback) {
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-route]");
-    if (!trigger) return;
+    if (!trigger || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const route = trigger.dataset.route;
     navigateTo(route, true);
     if (typeof onNavigateCallback === "function") onNavigateCallback(route);
   });
 
-  window.addEventListener("hashchange", () => {
-    navigateTo(getRouteFromHash(), false);
-  });
+  function restoreRoute() {
+    const route = getRouteFromHash();
+    if (route === currentRoute) return;
+    navigateTo(route, false);
+    onNavigateCallback?.(route);
+  }
+  window.addEventListener("popstate", restoreRoute);
+  window.addEventListener("hashchange", restoreRoute);
+  if (!window.location.hash) history.replaceState(null, "", "#/home");
 
   navigateTo(getRouteFromHash(), false);
 }
