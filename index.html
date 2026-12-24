@@ -11,14 +11,15 @@
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="Nexus Override Global, Nexus Override Apparel, NOA, Garments Accessories Software, Auto Layout Plate, Mushak 6.3, Delivery Challan, Proforma Invoice, Sifat Kazi" />
 
+  <meta property="og:site_name" content="Nexus Override Global" />
   <meta property="og:url" content="https://nexus-override-global.vercel.app/" />
-  <meta property="og:title" content="Nexus Override Global — Intelligent Software, AI & SaaS" />
+  <meta property="og:title" content="Nexus Override Global — Intelligent Software, AI &amp; SaaS" />
   <meta property="og:description" content="Parent technology company behind Nexus Apparel Technologies (NOA), Nexus AI, Nexus Cloud, and Nexus Digital Labs." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://nexus-override-global.vercel.app/assets/images/og-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Nexus Override Global" />
-  <meta name="twitter:description" content="Intelligent Software, AI-Powered Solutions, SaaS & Digital Products." />
+  <meta name="twitter:description" content="Intelligent Software, AI-Powered Solutions, SaaS &amp; Digital Products." />
   <meta name="twitter:image" content="https://nexus-override-global.vercel.app/assets/images/og-banner.png" />
   <meta name="theme-color" content="#08080a" />
 
@@ -27,10 +28,21 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "name": "Nexus Override Global",
+        "alternateName": ["Nexus Override", "NOA"],
+        "url": "https://nexus-override-global.vercel.app/"
+      },
+      {
         "@type": "Organization",
         "name": "Nexus Override Global",
         "url": "https://nexus-override-global.vercel.app/",
-        "logo": "https://nexus-override-global.vercel.app/assets/icons/favicon.svg",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://nexus-override-global.vercel.app/assets/icons/logo-512x512.png",
+          "width": 512,
+          "height": 512
+        },
         "founder": {
           "@type": "Person",
           "name": "Sifat Kazi"
@@ -52,7 +64,13 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
