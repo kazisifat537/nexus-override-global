@@ -102,3 +102,15 @@ button {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Accessible focus and reduced motion */
+:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 3px; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.local-note, .form-feedback { color: var(--text-muted); font-size: .86rem; margin-top: 12px; }
+.form-feedback:empty { display: none; }
+input[aria-invalid="true"] { border-color: #fb7185; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}

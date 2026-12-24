@@ -105,14 +105,14 @@
           <span data-i18n="nav_search">Search</span>
           <span class="nav-kbd">Ctrl+K</span>
         </button>
-        <button class="icon-btn menu-drawer-btn" id="openDrawerBtn" aria-label="Open menu" title="Menu">☰</button>
+        <button class="icon-btn menu-drawer-btn" id="openDrawerBtn" aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" title="Menu">☰</button>
       </div>
     </div>
   </header>
 
   <!-- Unified Right-Side Navigation Drawer (Works identically on Desktop/Web & Mobile) -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="mobile-drawer" id="navDrawer" aria-label="Site Navigation Drawer">
+  <aside class="mobile-drawer" id="navDrawer" inert aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site Navigation Drawer">
     <div class="drawer-header">
       <strong data-i18n="drawer_title">Nexus Override Global</strong>
       <button class="icon-btn" id="closeDrawerBtn" aria-label="Close menu">✕</button>
@@ -135,7 +135,7 @@
     <button class="drawer-link" data-route="noa" data-i18n="drawer_noa_link">Nexus Override Apparel (NOA)</button>
 
     <div class="drawer-footer">
-      <button class="btn btn-accent" data-open-modal="downloadModal" data-i18n="drawer_noa_dl">Download NOA  1.2.0</button>
+      <button class="btn btn-accent" data-open-modal="downloadModal" data-i18n="drawer_noa_dl">Download NOA v1.2.0</button>
       <div class="drawer-legal-row">
         <button class="drawer-sub-link" data-open-modal="privacyModal" data-i18n="menu_privacy">Privacy Policy</button>
         <span class="drawer-sep">·</span>
@@ -262,7 +262,7 @@
           <h1 data-i18n="noa_title">Nexus Override Apparel (NOA)</h1>
           <p data-i18n="noa_desc">Built for garments accessories manufacturers, merchandisers, and prepress designers. Manage multi-style jobs, automated PIs, PDF delivery challans, Mushak 6.3, and Illustrator-ready vector plate layouts on Windows PC and Android.</p>
           <div class="btn-group">
-            <button id="noaSmartDownloadBtn" class="btn btn-accent" data-open-modal="downloadModal">Download NOA v1.1.0</button>
+            <button id="noaSmartDownloadBtn" class="btn btn-accent" data-open-modal="downloadModal">Download NOA v1.2.0</button>
             <button class="btn btn-secondary" data-route="contact" data-i18n="noa_demo_btn">Request Enterprise Demo</button>
           </div>
         </div>
@@ -291,22 +291,22 @@
                 <button class="preset-chip" data-preset="card">Card 85×55</button>
               </div>
               <div class="grid-2" style="gap:10px">
-                <div class="control-group"><label data-i18n="sb_plate_w">Plate Width (mm)</label><input id="sbPlateW" type="number" value="450" min="150" max="1000" /></div>
-                <div class="control-group"><label data-i18n="sb_plate_h">Plate Height (mm)</label><input id="sbPlateH" type="number" value="320" min="150" max="1000" /></div>
+                <div class="control-group"><label for="sbPlateW" data-i18n="sb_plate_w">Plate Width (mm)</label><input id="sbPlateW" type="number" step="any" required value="450" min="150" max="1000" /></div>
+                <div class="control-group"><label for="sbPlateH" data-i18n="sb_plate_h">Plate Height (mm)</label><input id="sbPlateH" type="number" step="any" required value="320" min="150" max="1000" /></div>
               </div>
               <div class="grid-2" style="gap:10px">
-                <div class="control-group"><label data-i18n="sb_art_w">Artwork W (mm)</label><input id="sbArtW" type="number" value="50" min="15" max="300" /></div>
-                <div class="control-group"><label data-i18n="sb_art_h">Artwork H (mm)</label><input id="sbArtH" type="number" value="90" min="15" max="300" /></div>
+                <div class="control-group"><label for="sbArtW" data-i18n="sb_art_w">Artwork W (mm)</label><input id="sbArtW" type="number" step="any" required value="50" min="15" max="1000" /></div>
+                <div class="control-group"><label for="sbArtH" data-i18n="sb_art_h">Artwork H (mm)</label><input id="sbArtH" type="number" step="any" required value="90" min="15" max="1000" /></div>
               </div>
-              <div class="control-group"><label data-i18n="sb_bleed">Bleed (mm)</label><input id="sbBleed" type="number" value="3" min="0" max="10" /></div>
+              <div class="control-group"><label for="sbBleed" data-i18n="sb_bleed">Bleed (mm)</label><input id="sbBleed" type="number" step="any" required value="3" min="0" max="10" /></div>
               <label class="toggle-row"><span data-i18n="sb_crop">Show Crop Marks</span><input id="sbCrop" type="checkbox" checked /></label>
-              <label class="toggle-row"><span data-i18n="sb_mirror">Front-Back Auto Mirror</span><input id="sbMirror" type="checkbox" /></label>
-              <label class="toggle-row"><span data-i18n="sb_uv">Spot UV / Foil Plate</span><input id="sbSpotUv" type="checkbox" /></label>
+              <label class="toggle-row"><span data-i18n="sb_mirror">Mirror Sample Artwork</span><input id="sbMirror" type="checkbox" /></label>
+              <label class="toggle-row"><span data-i18n="sb_uv">Spot UV / Foil Preview</span><input id="sbSpotUv" type="checkbox" /></label>
             </div>
             <div class="svg-stage">
               <svg id="plateSvg" aria-label="Live Auto-Layout Plate SVG Preview"></svg>
               <div class="sandbox-footer">
-                <div id="sandboxStats" class="sandbox-stats mono"></div>
+                <div id="sandboxStats" role="status" aria-live="polite" class="sandbox-stats mono"></div>
                 <button id="sbExportBtn" class="btn btn-secondary btn-sm" data-i18n="sb_export">Download Sample .SVG</button>
               </div>
             </div>
@@ -368,6 +368,7 @@
           </div>
         </div>
 
+        <p class="local-note" data-i18n="rm_local_note">Interest selections are saved on this browser only; no public vote totals are shown.</p>
         <div id="roadmapBoard" class="grid-3 reveal"></div>
       </div>
     </section>
@@ -392,7 +393,7 @@
             <div class="arch-node">
               <span class="badge badge-active">Active</span>
               <div style="font-weight:700;margin-top:8px;font-size:0.92rem">Nexus Apparel Tech</div>
-              <div class="mono" style="font-size:0.74rem;color:var(--text-subtle);margin-top:3px">NOA v1.1.0</div>
+              <div class="mono" style="font-size:0.74rem;color:var(--text-subtle);margin-top:3px">NOA v1.2.0</div>
             </div>
             <div class="arch-node">
               <span class="badge badge-rd">In R&amp;D</span>
@@ -455,11 +456,11 @@
           <form id="contactForm" class="card reveal">
             <div class="control-group">
               <label for="cName" data-i18n="c_name">Your Name</label>
-              <input id="cName" name="name" class="form-input" required placeholder="Sifat Kazi" />
+              <input id="cName" name="name" class="form-input" required maxlength="100" autocomplete="name" placeholder="Your name" />
             </div>
             <div class="control-group">
               <label for="cEmail" data-i18n="c_email">Work Email</label>
-              <input id="cEmail" name="email" type="email" class="form-input" required placeholder="you@company.com" />
+              <input id="cEmail" name="email" type="email" maxlength="254" autocomplete="email" class="form-input" required placeholder="you@company.com" />
             </div>
             <div class="control-group">
               <label for="cTopic" data-i18n="c_topic">Inquiry Type</label>
@@ -473,9 +474,10 @@
             </div>
             <div class="control-group">
               <label for="cMsg" data-i18n="c_msg">Message</label>
-              <textarea id="cMsg" name="message" rows="4" class="form-textarea" required placeholder="..."></textarea>
+              <textarea id="cMsg" name="message" rows="4" maxlength="4000" class="form-textarea" required placeholder="..."></textarea>
             </div>
             <button type="submit" class="btn btn-accent" style="width:100%" data-i18n="contact_send">Send Message</button>
+            <p class="form-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -525,7 +527,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Nexus Override Global. All rights reserved.</span>
-        <span class="status-pill"><span class="status-dot"></span><span data-i18n="status_ok">All Systems Operational</span></span>
+        
         <div class="lang-switcher" role="group" aria-label="Language switcher">
           <span style="padding-left:6px">🌐</span>
           <button class="lang-btn active" data-lang="en">English</button>
@@ -536,7 +538,7 @@
   </footer>
 
   <!-- Download Modal -->
-  <div class="modal-backdrop" id="downloadModal">
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-label="Download Nexus Override Apparel" aria-hidden="true" inert>
     <div class="modal-box">
       <div class="modal-header">
         <strong data-i18n="modal_dl_title">Download Nexus Override Apparel</strong>
@@ -547,7 +549,7 @@
   </div>
 
   <!-- Real Notify Me Modal -->
-  <div class="modal-backdrop" id="notifyModal">
+  <div class="modal-backdrop" id="notifyModal" role="dialog" aria-modal="true" aria-label="Get Launch Updates" aria-hidden="true" inert>
     <div class="modal-box" style="max-width:460px">
       <div class="modal-header">
         <strong data-i18n="modal_notify_title">Get Launch Updates</strong>
@@ -559,17 +561,18 @@
         <input type="hidden" id="notifyDivisionInput" name="division" value="Nexus AI" />
         <div class="control-group">
           <label for="notifyEmail" data-i18n="c_email">Work Email</label>
-          <input id="notifyEmail" name="email" type="email" class="form-input" required placeholder="you@company.com" />
+          <input id="notifyEmail" name="email" type="email" maxlength="254" autocomplete="email" class="form-input" required placeholder="you@company.com" />
         </div>
-        <button type="submit" class="btn btn-accent" style="width:100%" data-i18n="modal_notify_btn">Subscribe for Early Access</button>
+        <button type="submit" class="btn btn-accent" style="width:100%" data-i18n="modal_notify_btn">Request Launch Updates</button>
+        <p class="form-feedback" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
 
   <!-- Keyboard-Navigable Command Palette Modal -->
-  <div class="modal-backdrop" id="cmdModal">
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette" aria-hidden="true" inert>
     <div class="modal-box" style="padding:0;max-width:520px">
-      <input id="cmdInput" class="cmd-input" data-i18n-placeholder="cmd_placeholder" placeholder="Type a command, product, or page name..." />
+      <input id="cmdInput" aria-label="Search commands" class="cmd-input" data-i18n-placeholder="cmd_placeholder" placeholder="Type a command, product, or page name..." />
       <div id="cmdList" class="cmd-list"></div>
       <div class="cmd-footer mono">
         <span>↑↓ Navigate</span>
@@ -580,7 +583,7 @@
   </div>
 
   <!-- Privacy Modal -->
-  <div class="modal-backdrop" id="privacyModal">
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-label="Privacy Policy" aria-hidden="true" inert>
     <div class="modal-box">
       <div class="modal-header">
         <strong data-i18n="modal_privacy_title">Privacy Policy</strong>
@@ -591,7 +594,7 @@
   </div>
 
   <!-- Terms Modal -->
-  <div class="modal-backdrop" id="termsModal">
+  <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-label="Terms of Use" aria-hidden="true" inert>
     <div class="modal-box">
       <div class="modal-header">
         <strong data-i18n="modal_terms_title">Terms of Use</strong>
@@ -603,6 +606,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <noscript><p class="local-note">Enable JavaScript to browse products and use the interactive features.</p></noscript>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>

@@ -24,11 +24,17 @@ export function initPlateSandbox(getLang, onToast) {
 
   function render() {
     const lang = typeof getLang === "function" ? getLang() : "en";
-    const pW = Math.max(120, Number(inputs.plateW.value) || 450);
-    const pH = Math.max(120, Number(inputs.plateH.value) || 320);
-    const aW = Math.max(15, Number(inputs.artW.value) || 50);
-    const aH = Math.max(15, Number(inputs.artH.value) || 90);
-    const bleed = Math.max(0, Math.min(10, Number(inputs.bleed.value) || 3));
+    const bn = lang === "bn";
+    const fields = [inputs.plateW, inputs.plateH, inputs.artW, inputs.artH, inputs.bleed];
+    const valid = fields.every((el) => el.value.trim() !== "" && Number.isFinite(Number(el.value)) && el.validity.valid);
+    fields.forEach((el) => el.setAttribute("aria-invalid", String(el.value.trim() === "" || !el.validity.valid)));
+    if (!valid) {
+      svg.replaceChildren();
+      stats.textContent = bn ? "সঠিক সীমার মধ্যে সব মাপ দিন। মোট আপস: ০ পিস।" : "Enter valid dimensions within the allowed ranges. Total Ups: 0 pcs.";
+      exportBtn.disabled = true;
+      return;
+    }
+    const [pW, pH, aW, aH, bleed] = fields.map((el) => Number(el.value));
     const showCrop = inputs.crop.checked;
     const isMirror = inputs.mirror.checked;
     const isUv = inputs.spotUv.checked;
@@ -36,9 +42,10 @@ export function initPlateSandbox(getLang, onToast) {
     const margin = 12;
     const cellW = aW + bleed * 2;
     const cellH = aH + bleed * 2;
-    const cols = Math.max(1, Math.floor((pW - margin * 2) / cellW));
-    const rows = Math.max(1, Math.floor((pH - margin * 2) / cellH));
+    const cols = Math.max(0, Math.floor((pW - margin * 2) / cellW));
+    const rows = Math.max(0, Math.floor((pH - margin * 2) / cellH));
     const totalUps = cols * rows;
+    exportBtn.disabled = totalUps === 0;
 
     const usedW = cols * cellW;
     const usedH = rows * cellH;
@@ -62,12 +69,13 @@ export function initPlateSandbox(getLang, onToast) {
         const y = startY + r * cellH + bleed;
         const fill = isUv ? "rgba(168, 85, 247, 0.24)" : "rgba(99, 102, 241, 0.16)";
         const stroke = isUv ? "#c084fc" : "#818cf8";
-        const label = isMirror ? "BACK" : "NOA";
+        const label = "NOA";
+        const mirrorTransform = isMirror ? ` transform="translate(${2 * x + aW} 0) scale(-1 1)"` : "";
 
         markup += `
           <rect x="${x - bleed}" y="${y - bleed}" width="${cellW}" height="${cellH}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/>
           <rect x="${x}" y="${y}" width="${aW}" height="${aH}" fill="${fill}" stroke="${stroke}" stroke-width="1.1"/>
-          <text x="${x + aW / 2}" y="${y + aH / 2 + 3}" text-anchor="middle" fill="#e4e4e7" font-size="${Math.max(6.5, Math.min(11, aW / 6))}" font-family="JetBrains Mono, monospace">${label}</text>
+          <text${mirrorTransform} x="${x + aW / 2}" y="${y + aH / 2 + 3}" text-anchor="middle" fill="#e4e4e7" font-size="${Math.max(6.5, Math.min(11, aW / 6))}" font-family="JetBrains Mono, monospace">${label}</text>
         `;
 
         if (showCrop) {
@@ -85,6 +93,10 @@ export function initPlateSandbox(getLang, onToast) {
 
     svg.innerHTML = markup;
 
+    if (totalUps === 0) {
+      stats.textContent = bn ? "আর্টওয়ার্ক ও ব্লিড প্লেটে ধরছে না। মোট আপস: ০ পিস।" : "Artwork and bleed do not fit the usable plate. Total Ups: 0 pcs.";
+      return;
+    }
     const layerTxt = isUv
       ? (lang === "bn" ? "স্পট UV / ফয়েল" : "Spot UV / Foil")
       : isMirror
@@ -119,6 +131,7 @@ export function initPlateSandbox(getLang, onToast) {
   });
 
   exportBtn?.addEventListener("click", () => {
+    if (exportBtn.disabled) return;
     const svgCode = new XMLSerializer().serializeToString(svg);
     const blob = new Blob([svgCode], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -128,7 +141,7 @@ export function initPlateSandbox(getLang, onToast) {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     const lang = typeof getLang === "function" ? getLang() : "en";
     onToast?.(lang === "bn" ? "ভেক্টর SVG ডাই-লাইন ডাউনলোড হয়েছে!" : "Vector SVG die-line exported!");
   });

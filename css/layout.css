@@ -477,3 +477,6 @@ main {
     text-align: center;
   }
 }
+
+.mobile-drawer { height: 100dvh; }
+.mobile-drawer:not(.open) { visibility: hidden; }

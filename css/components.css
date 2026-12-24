@@ -931,3 +931,7 @@
     text-align: center;
   }
 }
+
+.code-box span { min-width: 0; overflow-wrap: anywhere; }
+.code-box button { flex-shrink: 0; }
+.modal-box { max-height: 88dvh; }

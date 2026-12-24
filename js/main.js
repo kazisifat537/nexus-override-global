@@ -3,7 +3,19 @@ import { initRouter, navigateTo, refreshRevealObserver } from "./router.js";
 import { initPlateSandbox } from "./sandbox.js";
 
 let appData = null;
-let currentLang = localStorage.getItem("nog_lang") || "en";
+function getStored(key, fallback) {
+  try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+}
+function setStored(key, value) {
+  try { localStorage.setItem(key, value); return true; } catch { return false; }
+}
+function getVotes() {
+  try { const votes = JSON.parse(getStored("nog_votes", "[]")); return new Set(Array.isArray(votes) ? votes : []); } catch { return new Set(); }
+}
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+}
+let currentLang = getStored("nog_lang", "en") === "bn" ? "bn" : "en";
 let activeProdFilter = "all";
 let activeDivFilter = "all";
 let activeFeatureTab = "plate";
@@ -31,7 +43,8 @@ function showToast(msg) {
 }
 
 function detectOS() {
-  return /Android/i.test(navigator.userAgent || "") ? "android" : "windows";
+  const ua = navigator.userAgent || "";
+  return /Android/i.test(ua) ? "android" : /Windows/i.test(ua) ? "windows" : "other";
 }
 
 let versionObserverStarted = false;
@@ -75,10 +88,28 @@ async function syncGitHubRelease(data) {
     return;
   }
   try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { signal: AbortSignal.timeout(4000) });
     if (!res.ok) return;
     const rel = await res.json();
 
+    if (typeof rel.tag_name !== "string" || !/^v?\d+\.\d+\.\d+$/i.test(rel.tag_name)) return;
+    const releaseTag = rel.tag_name;
+    const compare = (a, b) => {
+      const aa = String(a).replace(/^v/i, "").split(".").map(Number);
+      const bb = String(b).replace(/^v/i, "").split(".").map(Number);
+      for (let i = 0; i < 3; i++) if (aa[i] !== bb[i]) return aa[i] - bb[i];
+      return 0;
+    };
+    if (compare(releaseTag, data.noa.version) < 0) return;
+    const assetPrefix = `https://github.com/${repo}/releases/download/${releaseTag}/`;
+    const assets = Array.isArray(rel.assets) ? rel.assets : [];
+    const selectAsset = (ext) => assets.find((a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(ext)
+      && typeof a.browser_download_url === "string" && a.browser_download_url.startsWith(assetPrefix)
+      && Number.isFinite(a.size) && a.size > 0 && /^sha256:[a-f0-9]{64}$/i.test(a.digest || ""));
+    const exe = selectAsset(".exe");
+    const apk = selectAsset(".apk");
+    // Keep the last pinned complete release when the latest release lacks either validated digest.
+    if (!exe || !apk) return;
     if (rel.tag_name) {
       const ver = rel.tag_name.replace(/^v/i, "");
       const tagLabel = `v${ver}`;
@@ -118,17 +149,12 @@ async function syncGitHubRelease(data) {
       }
     }
 
-    if (Array.isArray(rel.assets)) {
-      const exe = rel.assets.find((a) => a.name.toLowerCase().endsWith(".exe"));
-      const apk = rel.assets.find((a) => a.name.toLowerCase().endsWith(".apk"));
-      if (exe) {
-        data.noa.downloads.windows.url = exe.browser_download_url;
-        data.noa.downloads.windows.size = `${(exe.size / 1048576).toFixed(1)} MB`;
-      }
-      if (apk) {
-        data.noa.downloads.android.url = apk.browser_download_url;
-        data.noa.downloads.android.size = `${(apk.size / 1048576).toFixed(1)} MB`;
-      }
+    for (const [platform, asset] of [["windows", exe], ["android", apk]]) {
+      const info = data.noa.downloads[platform];
+      info.url = asset.browser_download_url;
+      info.size = `${(asset.size / 1048576).toFixed(1)} MB`;
+      info.sha256 = asset.digest.slice(7).toLowerCase();
+      info.virustotal = `https://www.virustotal.com/gui/file/${info.sha256}`;
     }
   } catch {
     // Gracefully keep products.json defaults
@@ -211,6 +237,7 @@ function renderHeroShowcase() {
 
 function startHeroCycle() {
   clearInterval(heroTimer);
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   heroTimer = setInterval(() => {
     heroSlideIndex = (heroSlideIndex + 1) % 3;
     renderHeroShowcase();
@@ -349,11 +376,11 @@ function updateNoaSmartCta() {
   if (currentLang === "bn") {
     btn.textContent = os === "android"
       ? `Android (.apk) ডাউনলোড — v${ver}`
-      : `Windows (.exe) ডাউনলোড — v${ver}`;
+      : os === "windows" ? `Windows (.exe) ডাউনলোড — v${ver}` : `NOA ডাউনলোড — v${ver}`;
   } else {
     btn.textContent = os === "android"
       ? `Download for Android (.apk) — v${ver}`
-      : `Download for Windows (.exe) — v${ver}`;
+      : os === "windows" ? `Download for Windows (.exe) — v${ver}` : `Download NOA — v${ver}`;
   }
 }
 
@@ -371,7 +398,7 @@ function getFeatureSpecs() {
         : ["Automatic bleed, crop & die marks", "Front-back auto mirror & Spot UV / Foil plates", "Direct 1:1 mm SVG export for Illustrator & Affinity"],
       mockTitle: "NOA · Auto-Layout Studio",
       mockBody: `
-        <div class="mock-row"><span>Sheet: 450×320mm · Hangtag 50×90</span><span class="badge badge-active">16 Ups</span></div>
+        <div class="mock-row"><span>Sheet: 450×320mm · Hangtag 50×90</span><span class="badge badge-active">21 Ups</span></div>
         <div class="mock-row"><span>Layers: CMYK + Die + Spot UV</span><span class="mono" style="color:#c084fc">3 Plates</span></div>
         <div class="mock-row"><span>Output: Vector SVG + Print PDF</span><span class="badge badge-rd">Ready</span></div>
       `
@@ -512,7 +539,7 @@ function renderChangelog() {
         <span class="mono" style="font-size:0.8rem;color:var(--text-subtle)">${rel.date}</span>
       </div>
       <ul style="margin-top:12px;padding-left:18px;color:var(--text-muted);font-size:0.9rem;display:grid;gap:7px">
-        ${rel[key].map((n) => `<li>${n}</li>`).join("")}
+        ${rel[key].map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
       </ul>
     </div>
   `).join("");
@@ -526,12 +553,12 @@ function renderRoadmap() {
   const pctEl = document.getElementById("roadmapProgressPct");
   if (!board) return;
 
-  const pct = appData.company.overallProgress || 38;
+  const pct = Math.min(100, Math.max(0, Number(appData.company.overallProgress) || 0));
   if (fill) fill.style.width = `${pct}%`;
   if (pctEl) pctEl.textContent = `${pct}%`;
 
   const bn = currentLang === "bn";
-  const votedSet = new Set(JSON.parse(localStorage.getItem("nog_votes") || "[]"));
+  const votedSet = getVotes();
 
   const cols = [
     { key: "completed", title: t(currentLang, "rm_col_done"), badge: "badge-active" },
@@ -549,16 +576,14 @@ function renderRoadmap() {
         </div>
         ${items.map((item) => {
           const voted = votedSet.has(item.id);
-          const count = item.votes + (voted ? 1 : 0);
           return `
             <div class="card roadmap-card spotlight-card">
               <div class="mono" style="font-size:0.74rem;color:#a5b4fc">PHASE ${item.step}</div>
               <h3 style="font-size:1.02rem;margin-top:6px">${bn ? item.title_bn : item.title_en}</h3>
               <p style="font-size:0.86rem">${bn ? item.desc_bn : item.desc_en}</p>
-              <button class="upvote-btn ${voted ? "voted" : ""}" data-upvote="${item.id}">
+              <button class="upvote-btn ${voted ? "voted" : ""}" data-upvote="${item.id}" aria-pressed="${voted}">
                 <span>▲</span>
-                <strong class="mono">${count}</strong>
-                <span>${bn ? "আপভোট" : "Upvote"}</span>
+                <span>${voted ? (bn ? "আগ্রহ সংরক্ষিত" : "Interest saved") : (bn ? "আগ্রহ জানান" : "Mark interest")}</span>
               </button>
             </div>
           `;
@@ -576,7 +601,7 @@ function renderFaqs() {
   const bn = currentLang === "bn";
   wrap.innerHTML = appData.faqs.map((item) => `
     <div class="faq-item">
-      <button class="faq-q">
+      <button class="faq-q" aria-expanded="false">
         <span>${bn ? item.q_bn : item.q_en}</span>
         <span class="faq-plus">+</span>
       </button>
@@ -608,25 +633,25 @@ function renderDownloadModal() {
         </div>
       </div>
       <div class="code-box" style="margin-top:12px">
-        <span>SHA-256: ${info.sha256.slice(0, 30)}...</span>
+        <span>SHA-256: ${info.sha256}</span>
         <button class="btn btn-secondary btn-sm copy-sha" data-sha="${info.sha256}">${bn ? "কপি" : "Copy"}</button>
       </div>
     </div>
   `;
 
   body.innerHTML = `
-    ${os === "android" ? card(android, true) + card(windows, false) : card(windows, true) + card(android, false)}
+    ${os === "android" ? card(android, true) + card(windows, false) : card(windows, os === "windows") + card(android, false)}
     <div style="margin-top:16px;font-size:0.84rem;color:var(--text-muted)">
       <strong style="color:var(--text)">${bn ? "৩ ধাপের ইনস্টলেশন গাইড:" : "3-Step Install Guide:"}</strong>
       <ol style="margin-top:8px;padding-left:18px;display:grid;gap:5px">
         ${bn ? `
           <li>ওপরের বাটন থেকে আপনার অপারেটিং সিস্টেম অনুযায়ী ইনস্টলার ডাউনলোড করুন।</li>
-          <li><strong>Windows:</strong> SmartScreen দেখালে <em>More info → Run anyway</em> ক্লিক করুন। <strong>Android:</strong> ব্রাউজারের জন্য <em>Install unknown apps</em> চালু করুন।</li>
-          <li>ইনস্টল শেষে NOA ওপেন করুন এবং চাইলে ওপরের SHA-256 ও VirusTotal দিয়ে ফাইল যাচাই করে নিন।</li>
+          <li>ইনস্টলের আগে ফাইলের SHA-256 মিলিয়ে VirusTotal রিপোর্ট দেখুন। একটি স্ক্যান নিরাপত্তার নিশ্চয়তা নয়।</li>
+          <li>নিরাপত্তা সতর্কতা এলে ইনস্টল থামিয়ে সহায়তার জন্য যোগাযোগ করুন। যাচাই সম্পন্ন হলে NOA চালু করুন।</li>
         ` : `
           <li>Download the installer matching your operating system above.</li>
-          <li><strong>Windows:</strong> If SmartScreen appears, click <em>More info → Run anyway</em>. <strong>Android:</strong> Allow <em>Install unknown apps</em> for your browser.</li>
-          <li>Launch NOA, sign in to your workspace, and verify optional SHA-256 or VirusTotal scan report.</li>
+          <li>Before installation, compare the file's SHA-256 and review its VirusTotal report. A scan is not a guarantee of safety.</li>
+          <li>If your device shows a security warning, stop and contact support. Launch NOA only after verification.</li>
         `}
       </ol>
     </div>
@@ -641,7 +666,7 @@ function getCommands() {
     { label: bn ? "সব প্রোডাক্ট দেখুন" : "Browse All Products", hint: "Page", action: () => navigateTo("products") },
     { label: bn ? "বিজনেস ডিভিশনগুলো দেখুন" : "View Business Divisions", hint: "Page", action: () => navigateTo("divisions") },
     { label: bn ? "Nexus Override Apparel (NOA) খুলুন" : "Open Nexus Override Apparel (NOA)", hint: "Flagship", action: () => navigateTo("noa") },
-    { label: bn ? "NOA v1.1.0 ডাউনলোড করুন (.exe / .apk)" : "Download NOA v1.1.0 (.exe / .apk)", hint: "Action", action: () => openModal("downloadModal") },
+    { label: bn ? `NOA v${appData?.noa?.version || "1.2.0"} ডাউনলোড করুন (.exe / .apk)` : `Download NOA v${appData?.noa?.version || "1.2.0"} (.exe / .apk)`, hint: "Action", action: () => openModal("downloadModal") },
     { label: bn ? "৫-ধাপের গ্রোথ রোডম্যাপ দেখুন" : "View 5-Phase Growth Roadmap", hint: "Page", action: () => navigateTo("roadmap") },
     { label: bn ? "Nexus Override Global সম্পর্কে জানুন" : "About Nexus Override Global", hint: "Page", action: () => navigateTo("about") },
     { label: bn ? "যোগাযোগ করুন" : "Contact Us", hint: "Page", action: () => navigateTo("contact") },
@@ -671,31 +696,54 @@ function renderCommandList(query = "") {
   `).join("");
 }
 
-function closeAllOverlays() {
-  document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
-  document.getElementById("navDrawer")?.classList.remove("open");
+let overlayReturnFocus = null;
+function closeAllOverlays(restoreFocus = true) {
+  const overlays = document.querySelectorAll(".modal-backdrop, #navDrawer");
+  const wasOpen = [...overlays].some((el) => el.classList.contains("open"));
+  overlays.forEach((el) => {
+    el.classList.remove("open");
+    el.inert = true;
+    el.setAttribute("aria-hidden", "true");
+  });
   document.getElementById("drawerBackdrop")?.classList.remove("open");
+  document.getElementById("openDrawerBtn")?.setAttribute("aria-expanded", "false");
   document.body.classList.remove("no-scroll");
+  if (wasOpen && restoreFocus === true && overlayReturnFocus?.isConnected) overlayReturnFocus.focus({ preventScroll: true });
+  if (restoreFocus === true) overlayReturnFocus = null;
+}
+
+function activateOverlay(modal) {
+  if (!modal) return;
+  if (!document.querySelector(".modal-backdrop.open, #navDrawer.open")) overlayReturnFocus = document.activeElement;
+  closeAllOverlays(false);
+  modal.inert = false;
+  modal.removeAttribute("aria-hidden");
+  modal.classList.add("open");
+  document.body.classList.add("no-scroll");
+  if (modal.id === "navDrawer") {
+    document.getElementById("drawerBackdrop").classList.add("open");
+    document.getElementById("openDrawerBtn").setAttribute("aria-expanded", "true");
+  }
+  const focusTarget = modal.querySelector("input:not([type=hidden]), [data-close-modal], #closeDrawerBtn, button");
+  focusTarget?.focus({ preventScroll: true });
 }
 
 function openModal(id) {
-  closeAllOverlays();
   const modal = document.getElementById(id);
   if (!modal) return;
-  modal.classList.add("open");
-  document.body.classList.add("no-scroll");
+  activateOverlay(modal);
   if (id === "cmdModal") {
     cmdSelectedIndex = 0;
     const input = document.getElementById("cmdInput");
     input.value = "";
     renderCommandList("");
-    setTimeout(() => input.focus(), 40);
+    input.focus({ preventScroll: true });
   }
 }
-
 function setLanguage(lang) {
-  currentLang = lang;
-  localStorage.setItem("nog_lang", lang);
+  currentLang = lang === "bn" ? "bn" : "en";
+  lang = currentLang;
+  setStored("nog_lang", lang);
   applyTranslations(lang);
   renderHeroShowcase();
   renderHomeBento();
@@ -710,32 +758,58 @@ function setLanguage(lang) {
   renderFaqs();
   renderDownloadModal();
   sandboxApi?.render();
+  if (appData) syncVersionInDom(appData.noa.version);
   refreshRevealObserver();
 }
 
-async function submitToWeb3Forms(form, successMsgDemo, successMsgLive) {
+async function submitToWeb3Forms(form, successMsgLive) {
+  const bn = currentLang === "bn";
+  const button = form.querySelector('button[type="submit"]');
+  const feedback = form.querySelector(".form-feedback");
+  if (button.disabled) return false;
+  const report = (msg) => { if (feedback) feedback.textContent = msg; showToast(msg); };
   const key = appData?.company?.web3formsKey;
   if (!key || key === "YOUR_WEB3FORMS_ACCESS_KEY") {
-    form.reset();
-    showToast(successMsgDemo);
-    return true;
+    report(bn ? "ফর্মটি এখন সংযুক্ত নেই। কোনো তথ্য পাঠানো হয়নি।" : "This form is not connected yet. Nothing was sent.");
+    return false;
   }
+  button.disabled = true;
+  form.setAttribute("aria-busy", "true");
+  if (feedback) feedback.textContent = bn ? "পাঠানো হচ্ছে…" : "Sending…";
   const payload = Object.fromEntries(new FormData(form).entries());
   payload.access_key = key;
+  if (form.id === "notifyForm") payload.subject = "NOA / Nexus launch update request";
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(15000)
     });
-    if (res.ok) {
+    const result = await res.json();
+    if (res.ok && result.success === true) {
       form.reset();
-      showToast(successMsgLive);
+      report(successMsgLive);
       return true;
     }
-  } catch {}
-  showToast(currentLang === "bn" ? "পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।" : "Failed to submit. Please try again.");
+  } catch { /* Keep the form values so the visitor can retry. */ }
+  finally {
+    button.disabled = false;
+    form.removeAttribute("aria-busy");
+  }
+  report(bn ? "পাঠানো নিশ্চিত হয়নি। আবার চেষ্টা করুন।" : "Submission was not confirmed. Please try again.");
   return false;
+}
+
+async function copyChecksum(button) {
+  const sha = button.dataset.sha;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(sha);
+    showToast(currentLang === "bn" ? "SHA-256 কপি করা হয়েছে" : "SHA-256 copied to clipboard");
+  } catch {
+    showToast(currentLang === "bn" ? "কপি করা যায়নি। সম্পূর্ণ হ্যাশটি নির্বাচন করে কপি করুন।" : "Clipboard unavailable. Select and copy the full hash manually.");
+  }
 }
 
 function bindEvents() {
@@ -747,13 +821,10 @@ function bindEvents() {
   const drawer = document.getElementById("navDrawer");
   const backdrop = document.getElementById("drawerBackdrop");
   document.getElementById("openDrawerBtn")?.addEventListener("click", () => {
-    closeAllOverlays();
-    drawer.classList.add("open");
-    backdrop.classList.add("open");
-    document.body.classList.add("no-scroll");
+    activateOverlay(drawer);
   });
-  document.getElementById("closeDrawerBtn")?.addEventListener("click", closeAllOverlays);
-  backdrop?.addEventListener("click", closeAllOverlays);
+  document.getElementById("closeDrawerBtn")?.addEventListener("click", () => closeAllOverlays());
+  backdrop?.addEventListener("click", () => closeAllOverlays());
 
   document.addEventListener("click", (e) => {
     const slideDot = e.target.closest("[data-slide]");
@@ -831,17 +902,19 @@ function bindEvents() {
     const upvoteBtn = e.target.closest("[data-upvote]");
     if (upvoteBtn) {
       const id = upvoteBtn.dataset.upvote;
-      const set = new Set(JSON.parse(localStorage.getItem("nog_votes") || "[]"));
+      const set = getVotes();
       if (set.has(id)) set.delete(id); else set.add(id);
-      localStorage.setItem("nog_votes", JSON.stringify([...set]));
+      if (!setStored("nog_votes", JSON.stringify([...set]))) {
+        showToast(currentLang === "bn" ? "এই ব্রাউজারে সংরক্ষণ সম্ভব হয়নি।" : "Browser storage is unavailable.");
+        return;
+      }
       renderRoadmap();
       return;
     }
 
     const copyBtn = e.target.closest(".copy-sha");
     if (copyBtn) {
-      navigator.clipboard?.writeText(copyBtn.dataset.sha);
-      showToast(currentLang === "bn" ? "SHA-256 কপি করা হয়েছে" : "SHA-256 copied to clipboard");
+      void copyChecksum(copyBtn);
       return;
     }
 
@@ -857,6 +930,7 @@ function bindEvents() {
     if (faqQ) {
       const item = faqQ.parentElement;
       const isOpen = item.classList.toggle("open");
+      faqQ.setAttribute("aria-expanded", String(isOpen));
       const plus = faqQ.querySelector(".faq-plus");
       if (plus) plus.textContent = isOpen ? "−" : "+";
     }
@@ -872,6 +946,16 @@ function bindEvents() {
     if (e.key === "Escape") {
       closeAllOverlays();
       return;
+    }
+    if (e.key === "Tab") {
+      const overlay = document.querySelector(".modal-backdrop.open, #navDrawer.open");
+      if (overlay) {
+        const focusable = [...overlay.querySelectorAll('a[href], button:not(:disabled), input:not([type=hidden]):not(:disabled), select, textarea, [tabindex="0"]')].filter(el => el.getClientRects().length);
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (first && (e.shiftKey ? document.activeElement === first || !overlay.contains(document.activeElement) : document.activeElement === last || !overlay.contains(document.activeElement))) {
+          e.preventDefault(); (e.shiftKey ? last : first).focus();
+        }
+      }
     }
     if (cmdOpen && filteredCommands.length) {
       if (e.key === "ArrowDown") {
@@ -914,19 +998,17 @@ function bindEvents() {
     e.preventDefault();
     await submitToWeb3Forms(
       e.target,
-      currentLang === "bn" ? "মেসেজ গৃহীত হয়েছে! (লাইভ ইমেইলের জন্য products.json-এ Web3Forms Key বসান)" : "Demo mode: Message captured! Add your Web3Forms key in data/products.json.",
       currentLang === "bn" ? "আপনার মেসেজ সফলভাবে পাঠানো হয়েছে!" : "Message sent successfully!"
     );
   });
 
   document.getElementById("notifyForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const ok = await submitToWeb3Forms(
+    await submitToWeb3Forms(
       e.target,
-      currentLang === "bn" ? "আর্লি অ্যাক্সেসের জন্য আপনার ইমেইল যুক্ত হয়েছে!" : "Subscribed for early access launch updates!",
-      currentLang === "bn" ? "সফলভাবে সাবস্ক্রাইব করা হয়েছে!" : "Successfully subscribed for launch updates!"
+      currentLang === "bn" ? "লঞ্চ আপডেটের অনুরোধ পাঠানো হয়েছে।" : "Launch update request sent."
     );
-    if (ok) closeAllOverlays();
+    // Keep feedback visible; an email request is not proof of an active subscription.
   });
 }
 
@@ -942,7 +1024,7 @@ async function boot() {
     await syncGitHubRelease(appData);
   } catch (err) {
     console.error(err);
-    showToast("Open via VS Code Live Server or python -m http.server 8000");
+    showToast("Product data could not be loaded. Please refresh and try again.");
   }
 
   setLanguage(currentLang);
