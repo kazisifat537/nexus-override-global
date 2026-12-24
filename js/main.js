@@ -44,7 +44,7 @@ function syncVersionInDom(ver, root = document.body) {
   while ((node = walker.nextNode())) {
     const parent = node.parentElement;
     if (!parent || parent.closest("#noaChangelog, script, style, textarea, input")) continue;
-    const next = node.nodeValue.replace(/\bv\d+\.\d+\.\d+\b/gi, target);
+    const next = node.nodeValue.replace(/\bv\d+\.\d+(?:\.\d+)?(?!\+)\b/gi, target);
     if (next !== node.nodeValue) node.nodeValue = next;
   }
 }
@@ -147,7 +147,7 @@ function getHeroSlides() {
       ctaText: bn ? "সব প্রোডাক্ট →" : "All Products →",
       html: `
         <div class="mock-kpi-row">
-          <div class="mock-kpi"><small>${bn ? "সক্রিয় অ্যাপ" : "Active Apps"}</small><strong>NOA v1.1</strong></div>
+          <div class="mock-kpi"><small>${bn ? "সক্রিয় অ্যাপ" : "Active Apps"}</small><strong>NOA v${(appData?.noa?.version || "1.2.0").replace(/^v/i, "")}</strong></div>
           <div class="mock-kpi"><small>${bn ? "পাইপলাইন" : "In Pipeline"}</small><strong>AI &amp; Cloud</strong></div>
           <div class="mock-kpi"><small>${bn ? "রোডম্যাপ" : "Roadmap"}</small><strong>5 Phases</strong></div>
         </div>
